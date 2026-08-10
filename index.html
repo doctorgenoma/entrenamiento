@@ -1813,15 +1813,16 @@ async function cargarPanelEntrenador(){
     }
     cacheSet('todos_clientes', data.clientes);
     cont.innerHTML = data.clientes.map(c => `
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
-        <div><p style="font-size:14px;font-weight:500">${c.name}</p><p style="font-size:12px;color:var(--text2)">${c.count} sesiones</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-sm btn-outline" onclick="verHistorialTrainer('${c.name}')">Ver</button>
-          <button class="btn btn-sm" onclick="exportarClienteTrainer('${c.name}')">CSV</button>
-          <button class="btn btn-sm btn-red" onclick="borrarClienteTrainer('${c.name}')">Borrar</button>
-        </div>
-      </div>
-    `).join('');
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+    <div><p style="font-size:14px;font-weight:500">${c.name}</p><p style="font-size:12px;color:var(--text2)">${c.count} sesiones</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-sm btn-outline" onclick="verHistorialTrainer('${c.name}')">Ver</button>
+      <button class="btn btn-sm" onclick="exportarClienteTrainer('${c.name}')">CSV</button>
+      <button class="btn btn-sm btn-ghost" onclick="resetPinTrainer('${c.name}')">Reset PIN</button>
+      <button class="btn btn-sm btn-red" onclick="borrarClienteTrainer('${c.name}')">Borrar</button>
+    </div>
+  </div>
+`).join('');
   }catch(e){
     cont.innerHTML = '<p style="font-size:13px;color:var(--red)">Error de conexión con Sheets.</p>';
   }
@@ -1858,14 +1859,25 @@ async function exportarClienteCSV(){
   await exportarClienteTrainer(nombre);
 }
 
-async function borrarClienteTrainer(nombre){
-  if(!confirm(`Borrar TODAS las sesiones de ${nombre} de Google Sheets? Esta acción no se puede deshacer.`)) return;
-  try{
+async function borrarClienteTrainer(nombre) {
+  if (!confirm(`¿Borrar TODAS las sesiones de ${nombre} de Google Sheets? Esta acción no se puede deshacer.`)) return;
+  try {
     const data = await sheetsGet({action:'historial', cliente:nombre});
-    if(!data.ok){ alert('Error obteniendo sesiones.'); return; }
-    for(const s of data.sesiones) await sheetsGet({action:'borrar', id:s.id, cliente:nombre});
+    if (!data.ok) { alert('Error obteniendo sesiones.'); return; }
+    for (const s of data.sesiones) await sheetsGet({action:'borrar', id:s.id, cliente:nombre});
     cargarPanelEntrenador();
-  }catch(e){ alert('Error de conexión.'); }
+  } catch (e) { alert('Error de conexión.'); }
+}
+
+async function resetPinTrainer(nombre) {
+  if (!confirm(`¿Resetear el PIN de ${nombre}? Podrá crear uno nuevo la próxima vez que entre. Su historial de sesiones no se pierde.`)) return;
+  try {
+    const data = await sheetsGet({ action: 'resetPin', cliente: nombre });
+    if (!data.ok) { alert(data.error || 'Error al resetear el PIN.'); return; }
+    alert('PIN reseteado correctamente.');
+  } catch (e) {
+    alert('Error de conexión.');
+  }
 }
 
 async function exportarBackup(){
