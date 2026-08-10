@@ -53,6 +53,9 @@
     .btn-sm{font-size:13px;padding:7px 14px;width:auto;display:inline-block}
     .btn-ghost{border-color:transparent;color:var(--text2);background:transparent}
     .btn-outline{background:transparent;color:var(--yellow);border-color:var(--yellow)}
+.btn-whatsapp{background:#25D366;color:#0d1b2a;border-color:#25D366;font-weight:600}
+.btn-whatsapp:hover{opacity:.9}
+.contact-email-link{display:block;text-align:center;font-size:12px;color:var(--text2);margin-top:8px;text-decoration:underline;cursor:pointer}
     .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem;align-items:center}
     .section-label{font-size:11px;font-weight:700;color:var(--text2);letter-spacing:.10em;text-transform:uppercase;margin:1.25rem 0 .5rem}
     .field-label{font-size:13px;color:var(--text2);display:block;margin-bottom:5px}
@@ -276,18 +279,21 @@
   <!-- PANEL CLIENTE -->
   <div class="screen" id="s-panel">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem">
-      <div style="display:flex;align-items:center;gap:12px">
-        <div class="avatar" id="panel-avatar"></div>
-        <div>
-          <p style="font-weight:600;font-size:16px" id="panel-nombre"></p>
-           <p style="font-size:12px;color:var(--text2)">Panel de entrenamiento</p>
-          <span id="racha-badge" style="display:none;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--lime);background:var(--lime-lt);padding:2px 8px;border-radius:999px;margin-top:4px"></span>
-        </div>
-      </div>
-      <button class="btn btn-ghost btn-sm" onclick="logout()">Salir</button>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="avatar" id="panel-avatar"></div>
+    <div>
+      <p style="font-weight:600;font-size:16px" id="panel-nombre"></p>
+      <p style="font-size:12px;color:var(--text2)">Panel de entrenamiento</p>
+      <span id="racha-badge" style="display:none;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--lime);background:var(--lime-lt);padding:2px 8px;border-radius:999px;margin-top:4px"></span>
     </div>
+  </div>
+  <button class="btn btn-ghost btn-sm" onclick="logout()">Salir</button>
+</div>
 
-    <div class="tabs">
+<button class="btn btn-whatsapp btn-sm" style="margin-bottom:4px" onclick="contactarEntrenadorWhatsApp()">💬 Contactar con tu entrenador</button>
+<span class="contact-email-link" onclick="contactarEntrenadorEmail()">o escribe un email</span>
+
+<div class="tabs">
       <button class="tab-btn active" onclick="showTab('nueva')" id="tab-nueva">Nueva sesión</button>
       <button class="tab-btn" onclick="showTab('historial')" id="tab-historial">Mi historial</button>
       <button class="tab-btn" onclick="showTab('exportar')" id="tab-exportar">Exportar</button>
@@ -369,10 +375,11 @@
       <div id="summary-rows"></div>
       <p id="confirm-obs" style="font-size:12px;color:var(--text2);margin-top:10px;display:none"></p>
     </div>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-top:1rem">
-      <button class="btn btn-primary" onclick="nuevaSesion()">Nueva sesión</button>
-      <button class="btn" onclick="verHistorial()">Ver mi historial</button>
-    </div>
+   <div style="display:flex;flex-direction:column;gap:8px;margin-top:1rem">
+  <button class="btn btn-primary" onclick="nuevaSesion()">Nueva sesión</button>
+  <button class="btn" onclick="verHistorial()">Ver mi historial</button>
+  <button class="btn btn-whatsapp btn-sm" onclick="contactarEntrenadorWhatsApp('Tengo un comentario sobre la sesión que acabo de registrar.')">💬 Comentar esta sesión con tu entrenador</button>
+</div>
   </div>
 
   <!-- MODAL GENERADOR WOD -->
@@ -465,7 +472,33 @@
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzZOhpl-vMYcoewS1B_YL5LiUlUEH9lQP2utH6huSHp1HNDZpsXL-UHAnWRWTVR3ngEBw/exec';
 // TRAINER_PASSWORD_LOCAL eliminada: ahora la contraseña se valida
 // en el servidor (Code_v7.gs), nunca en el navegador.
-  
+
+  // ── Contacto con el entrenador ──────────────────────────────────
+// Rellena estos dos valores antes de publicar. El WhatsApp debe ir
+// en formato internacional SIN "+", SIN espacios y SIN guiones.
+// Ejemplo: para +34 600 12 34 56 → '34600123456'
+const TRAINER_WHATSAPP = '34667957541'; // <-- pon aquí tu número
+const TRAINER_EMAIL = 'doctorgenoma@gmail.com'; // <-- pon aquí tu email
+
+function buildContactMessage(extra) {
+  const nombre = clientName || 'Cliente';
+  let msg = `Hola, soy ${nombre}.`;
+  if (extra) msg += ' ' + extra;
+  return msg;
+}
+
+function contactarEntrenadorWhatsApp(extra) {
+  const msg = buildContactMessage(extra);
+  const url = `https://wa.me/${TRAINER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+function contactarEntrenadorEmail(extra) {
+  const msg = buildContactMessage(extra);
+  const subject = encodeURIComponent('Consulta desde la app de entrenamiento');
+  const body = encodeURIComponent(msg);
+  window.location.href = `mailto:${TRAINER_EMAIL}?subject=${subject}&body=${body}`;
+}
 const AUTH_TOKEN_KEY = 'auth_token';
 function getAuthToken() { return localStorage.getItem(AUTH_TOKEN_KEY) || ''; }
 function setAuthToken(t) {
