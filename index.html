@@ -273,7 +273,11 @@
     <p style="font-weight:600;font-size:16px" id="trainer-hist-nombre"></p>
   </div>
   <div class="status-banner" id="banner-trainer-historial"></div>
-  <div id="trainer-historial-container"></div>
+<button class="btn btn-ghost btn-sm" style="width:auto;margin-bottom:10px" onclick="togglePRs('trainer-prs-container','trainer-prs-chevron')">
+  🏆 Ver récords del cliente (PRs) <span id="trainer-prs-chevron" class="chevron">▸</span>
+</button>
+<div id="trainer-prs-container" style="display:none"></div>
+<div id="trainer-historial-container"></div>
 </div>
   
   <!-- PANEL CLIENTE -->
@@ -357,9 +361,13 @@
     </div>
 
     <div class="tab-pane" id="pane-historial">
-      <div class="status-banner" id="banner-historial"></div>
-      <div id="historial-container"></div>
-    </div>
+  <div class="status-banner" id="banner-historial"></div>
+  <button class="btn btn-ghost btn-sm" style="width:auto;margin-bottom:10px" onclick="togglePRs('prs-container','prs-chevron')">
+    🏆 Ver mis récords (PRs) <span id="prs-chevron" class="chevron">▸</span>
+  </button>
+  <div id="prs-container" style="display:none"></div>
+  <div id="historial-container"></div>
+</div>
   </div>
 
   <!-- CONFIRMACIÓN -->
@@ -1403,11 +1411,84 @@ function getData(id){
 });
   }
 function calcularVolumen(ejercicios){
-  return ejercicios.reduce((total, ej)=>{
-    const exDef = EXERCISES.find(e=>e.id===ej.id);
-    if(CARDIO_FIELDS[exDef?.id]) return total;
+  return ejercicios.reduce((total, ej) => {
+    const exDef = EXERCISES.find(e => e.id === ej.id);
+    if (CARDIO_FIELDS[exDef?.id]) return total;
     return total + (parseFloat(ej.peso)||0) * (parseInt(ej.series)||0) * (parseInt(ej.reps)||0);
   }, 0);
+}
+
+// ── PRs / 1RM estimado (fórmula de Epley) — desplegable, oculto por defecto ──
+function estimar1RM(peso, reps) {
+  const p = parseFloat(peso) || 0;
+  const r = parseInt(reps) || 0;
+  if (!p || !r) return 0;
+  if (r === 1) return p;
+  return p * (1 + r / 30);
+}
+
+function calcularPRs(sesiones) {
+  const prs = {};
+  (sesiones || []).forEach(s => {
+    (s.ejercicios || []).forEach(ej => {
+      const exDef = EXERCISES.find(x => x.nombre === ej.nombre);
+      if (!exDef) return;
+      if (exDef.cat === 'Calentamiento' || exDef.cat === 'Estiramientos') return;
+      if (CARDIO_FIELDS[exDef.id]) return;
+      const peso = parseFloat(ej.peso) || 0;
+      const reps = parseInt(ej.reps) || 0;
+      if (!peso || !reps) return;
+      const rm = estimar1RM(peso, reps);
+      const actual = prs[ej.nombre];
+      if (!actual || rm > actual.rm) {
+        prs[ej.nombre] = { rm, peso, reps, fecha: s.fecha };
+      }
+    });
+  });
+  return prs;
+}
+
+function renderPRs(sesiones, containerId) {
+  const cont = document.getElementById(containerId || 'prs-container');
+  if (!cont) return;
+  const prs = calcularPRs(sesiones);
+  const nombres = Object.keys(prs).sort((a, b) => a.localeCompare(b, 'es'));
+  if (!nombres.length) {
+    cont.innerHTML = '<p style="font-size:13px;color:var(--text2)">Todavía no hay suficientes datos para calcular récords.</p>';
+    return;
+  }
+  cont.innerHTML = `
+    <div class="chart-wrap">
+      <div class="chart-title">Récords personales (1RM estimado)</div>
+      ${nombres.map(nombre => {
+        const pr = prs[nombre];
+        return `<div class="summary-row">
+          <span class="sum-name">${nombre}</span>
+          <span class="sum-vals" style="font-family:var(--font-impact);color:var(--lime)">${Math.round(pr.rm)} kg
+            <span style="color:var(--text3);font-family:var(--font);font-size:11px">(${pr.peso}kg×${pr.reps} · ${formatFecha(pr.fecha)})</span>
+          </span>
+        </div>`;
+      }).join('')}
+      <p style="font-size:11px;color:var(--text3);margin-top:8px">Estimado con la fórmula de Epley a partir de tu mejor serie registrada. No sustituye una prueba real de 1RM.</p>
+    </div>
+  `;
+}
+
+// Guarda las últimas sesiones cargadas para poder pintar los PRs solo al desplegar
+let ultimasSesionesCliente = null;
+let ultimasSesionesTrainer = null;
+
+function togglePRs(containerId, chevronId) {
+  const cont = document.getElementById(containerId);
+  const chev = document.getElementById(chevronId);
+  if (!cont) return;
+  const abrir = cont.style.display === 'none';
+  cont.style.display = abrir ? 'block' : 'none';
+  if (chev) chev.textContent = abrir ? '▾' : '▸';
+  if (abrir) {
+    if (containerId === 'prs-container' && ultimasSesionesCliente) renderPRs(ultimasSesionesCliente, 'prs-container');
+    if (containerId === 'trainer-prs-container' && ultimasSesionesTrainer) renderPRs(ultimasSesionesTrainer, 'trainer-prs-container');
+  }
 }
 
 function submitSession(){
@@ -1563,20 +1644,25 @@ function updateRachaDisplay(sesiones){
 
 async function cargarHistorial(){
   const cont = document.getElementById('historial-container');
-  const cached = cacheGet(`hist_${clientName}`);
-  if(cached){ renderHistorial(cached); updateRachaDisplay(cached); return; }
+  const cached = cacheGet('hist_'+clientName);
+  if(cached){
+    renderHistorial(cached); updateRachaDisplay(cached);
+    ultimasSesionesCliente = cached;
+    return;
+  }
   banner('banner-historial','Cargando desde Google Sheets...','loading');
   cont.innerHTML = '';
   try{
-    const data = await sheetsGet({action:'historial', cliente: clientName});
+    const data = await sheetsGet({action:'historial', cliente:clientName});
     hideBanner('banner-historial');
     if(data.ok){
-      data.sesiones.forEach(s=>{ if(!s.volumenTotal) s.volumenTotal = calcularVolumen(s.ejercicios); });
-      cacheSet(`hist_${clientName}`, data.sesiones);
+      data.sesiones.forEach(s=>{ if(!s.volumenTotal) s.volumenTotal=calcularVolumen(s.ejercicios); });
+      cacheSet('hist_'+clientName, data.sesiones);
       renderHistorial(data.sesiones);
       updateRachaDisplay(data.sesiones);
+      ultimasSesionesCliente = data.sesiones;
     } else {
-      banner('banner-historial', data.error || 'Error cargando historial', 'err');
+      banner('banner-historial', data.error||'Error cargando historial', 'err');
     }
   }catch(e){
     hideBanner('banner-historial');
@@ -1587,25 +1673,25 @@ async function verHistorialTrainer(nombre){
   trainerOpenClient = nombre;
   document.getElementById('trainer-hist-nombre').textContent = nombre;
   goTo('s-trainer-historial');
-
   const cont = document.getElementById('trainer-historial-container');
-  const cached = cacheGet(`hist_${nombre}`);
+  const cached = cacheGet('hist_'+nombre);
   if(cached){
     renderHistorial(cached, 'trainer-historial-container', true);
+    ultimasSesionesTrainer = cached;
     return;
   }
-
   banner('banner-trainer-historial','Cargando desde Google Sheets...','loading');
-  cont.innerHTML = '';
+  cont.innerHTML='';
   try{
-    const data = await sheetsGet({action:'historial', cliente: nombre});
+    const data = await sheetsGet({action:'historial', cliente:nombre});
     hideBanner('banner-trainer-historial');
     if(data.ok){
-      data.sesiones.forEach(s=>{ if(!s.volumenTotal) s.volumenTotal = calcularVolumen(s.ejercicios); });
-      cacheSet(`hist_${nombre}`, data.sesiones);
+      data.sesiones.forEach(s=>{ if(!s.volumenTotal) s.volumenTotal=calcularVolumen(s.ejercicios); });
+      cacheSet('hist_'+nombre, data.sesiones);
       renderHistorial(data.sesiones, 'trainer-historial-container', true);
+      ultimasSesionesTrainer = data.sesiones;
     } else {
-      banner('banner-trainer-historial', data.error || 'Error cargando historial', 'err');
+      banner('banner-trainer-historial', data.error||'Error cargando historial','err');
     }
   }catch(e){
     hideBanner('banner-trainer-historial');
