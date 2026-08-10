@@ -256,15 +256,23 @@
       <div id="trainer-clients-list"></div>
     </div>
 
-    <div class="export-box" style="margin-top:12px">
-      <h3>Copia de seguridad</h3>
-      <p>Exporta o importa todos los datos en formato JSON como respaldo adicional.</p>
-      <button class="btn btn-primary" onclick="exportarBackup()" style="margin-bottom:8px">Exportar copia JSON</button>
-      <label class="btn btn-ghost" style="border:1.5px dashed var(--border2);text-align:center;cursor:pointer" for="import-backup-file">Importar copia JSON</label>
-      <input type="file" id="import-backup-file" accept=".json" style="display:none" onchange="importarBackup(event)">
-      <div class="status-banner" id="banner-backup" style="margin-top:8px;margin-bottom:0"></div>
-    </div>
+   <div class="export-box" style="margin-top:12px">
+  <h3>Copia de seguridad</h3>
+  <p>Exporta o importa todos los datos en formato JSON como respaldo adicional.</p>
+  <button class="btn btn-primary" onclick="exportarBackup()" style="margin-bottom:8px">Exportar copia JSON</button>
+  <label class="btn btn-ghost" style="border:1.5px dashed var(--border2);text-align:center;cursor:pointer" for="import-backup-file">Importar copia JSON</label>
+  <input type="file" id="import-backup-file" accept=".json" style="display:none" onchange="importarBackup(event)">
+  <div class="status-banner" id="banner-backup" style="margin-top:8px;margin-bottom:0"></div>
+</div>
+
+<div class="export-box" style="margin-top:12px">
+  <h3>Mantenimiento</h3>
+  <p>Archiva de forma permanente las sesiones eliminadas hace más de 30 días, para mantener la hoja ligera.</p>
+  <button class="btn btn-ghost" onclick="archivarSesionesAntiguas()">🗄️ Archivar sesiones antiguas</button>
+  <div class="status-banner" id="banner-archivar" style="margin-top:8px;margin-bottom:0"></div>
+</div>
   </div>
+  
 <!-- HISTORIAL CLIENTE (vista entrenador) -->
 <div class="screen" id="s-trainer-historial">
   <button class="back-btn" onclick="goTo('s-trainer')">‹ Volver al panel</button>
@@ -1996,6 +2004,20 @@ async function resetPinTrainer(nombre) {
     alert('PIN reseteado correctamente.');
   } catch (e) {
     alert('Error de conexión.');
+  }
+}
+
+  async function archivarSesionesAntiguas(){
+  if (!confirm('¿Archivar las sesiones eliminadas hace más de 30 días? Se moverán a hojas de archivo y no se podrán recuperar desde la app (quedan solo en Google Sheets, en las pestañas Sesiones_Archivo / Ejercicios_Archivo).')) return;
+  banner('banner-archivar', 'Archivando...', 'loading');
+  try {
+    const data = await sheetsGet({ action: 'archivar', dias: 30 });
+    hideBanner('banner-archivar');
+    if (!data.ok) { banner('banner-archivar', data.error || 'Error al archivar', 'err'); return; }
+    banner('banner-archivar', data.msg, 'ok');
+  } catch (e) {
+    hideBanner('banner-archivar');
+    banner('banner-archivar', 'Error de conexión.', 'err');
   }
 }
 
