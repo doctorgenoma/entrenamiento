@@ -1,0 +1,324 @@
+/* ============================================================
+   8BIT-THEME.CSS
+   Tema visual retro "8 bits" para la app de entrenamiento.
+   -> Este archivo NO modifica el HTML ni el JS existente.
+   -> Solo hay que enlazarlo al final del <head> con:
+      <link rel="stylesheet" href="8bit-theme.css">
+   Funciona sobreescribiendo las variables CSS (:root) y las
+   clases que ya usa index.html, así que se aplica a toda la
+   app automáticamente (login, panel cliente, panel entrenador,
+   generador de WOD, historial, overlays, etc.)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+/* ---------- 1. Paleta y variables base (pisan las originales) ---------- */
+:root {
+  --bg: #0a0a1a;
+  --bg2: #12123a;
+  --bg3: #1c1c50;
+  --surface: #12123a;
+  --surface2: #1c1c50;
+
+  --text: #eafff0;
+  --text2: #7fffb0;
+  --text3: #4a5a8a;
+
+  --border: #3a3a7a;
+  --border2: #5a5ac0;
+
+  --yellow: #ffd21e;
+  --yellow-dk: #d4a000;
+  --yellow-lt: rgba(255, 210, 30, .18);
+
+  --lime: #39ff14;
+  --lime-dk: #1fb300;
+  --lime-lt: rgba(57, 255, 20, .16);
+
+  --red: #ff2d55;
+  --red-lt: rgba(255, 45, 85, .16);
+
+  --green: #39ff14;
+  --green-lt: rgba(57, 255, 20, .16);
+
+  --accent: #00d9ff;
+
+  --radius: 0px;
+  --radius-lg: 0px;
+
+  --font: 'VT323', monospace;
+  --mono: 'VT323', monospace;
+  --font-impact: 'Press Start 2P', monospace;
+
+  --shadow: 4px 4px 0 rgba(0,0,0,.6);
+}
+
+/* ---------- 2. Base: pixel-perfect rendering + scanlines ---------- */
+html, body {
+  image-rendering: pixelated;
+  font-size: 17px;
+}
+
+.app {
+  position: relative;
+  border-left: 4px solid var(--border2);
+  border-right: 4px solid var(--border2);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.025) 0px,
+      rgba(255,255,255,0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+.app::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(0,0,0,0.12) 0px,
+    rgba(0,0,0,0.12) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 999;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- 3. Tipografía ---------- */
+.logo-bar h1,
+.wod-generator-card h3,
+.wod-preview-title,
+.stat-card .stat-val,
+h1, h3 {
+  font-family: var(--font-impact);
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 0 rgba(0,0,0,.7);
+}
+
+.logo-bar h1 { font-size: 18px; line-height: 1.6; }
+.wod-generator-card h3, .wod-preview-title { font-size: 13px; }
+.stat-card .stat-val { font-size: 20px; }
+
+body, .btn, input, select, textarea, p, span, label, div {
+  letter-spacing: .3px;
+}
+
+/* ---------- 4. Iconos / logo pixelados ---------- */
+.logo-icon, .success-icon, .avatar {
+  border-radius: 0 !important;
+  background: var(--yellow) !important;
+  border: 3px solid #000;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.logo-icon svg, .success-icon svg { stroke: var(--bg); }
+
+/* ---------- 5. Botones estilo "cartucho" ---------- */
+.btn {
+  font-family: var(--font-impact);
+  font-size: 11px;
+  border: 3px solid #000;
+  border-radius: 0;
+  background: var(--bg3);
+  color: var(--text);
+  box-shadow: 3px 3px 0 #000;
+  transition: none;
+  text-transform: uppercase;
+}
+
+.btn:active,
+.btn.active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #000;
+}
+
+.btn-primary, .btn-green {
+  background: var(--lime);
+  color: #06210a;
+  border-color: #000;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.btn-red {
+  background: var(--red);
+  color: #2a0006;
+  border-color: #000;
+}
+
+.btn-whatsapp {
+  background: #17e05a;
+  color: #06210a;
+  border-color: #000;
+}
+
+.btn-outline {
+  background: var(--bg2);
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border2);
+  color: var(--text2);
+  box-shadow: none;
+}
+
+.btn-sm { font-size: 10px; }
+
+/* ---------- 6. Inputs ---------- */
+input, select, textarea {
+  border: 3px solid var(--border2);
+  border-radius: 0;
+  background: var(--bg2);
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--text);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--lime);
+  box-shadow: 3px 3px 0 rgba(57,255,20,.3);
+}
+
+/* ---------- 7. Chips de ejercicios ---------- */
+.cat-block {
+  border: 3px solid var(--border2);
+  border-radius: 0;
+  background: var(--surface);
+}
+
+.cat-header {
+  background: var(--bg3);
+  border-bottom: 3px solid var(--border2);
+}
+
+.cat-header-title, .field-label, .section-label {
+  font-family: var(--font-impact);
+  font-size: 9px;
+}
+
+.ex-chip {
+  border-bottom: 2px dashed var(--border);
+}
+
+.ex-chip.selected {
+  background: var(--lime-lt);
+  color: var(--lime);
+}
+
+.chip-check {
+  border-radius: 0;
+  border: 2px solid var(--border2);
+}
+
+.ex-chip.selected .chip-check {
+  background: var(--lime);
+  border-color: #000;
+}
+
+.ex-chip.selected .chip-check::after {
+  border-color: var(--bg);
+}
+
+/* ---------- 8. Tarjetas / entradas de ejercicio ---------- */
+.ex-entry, .history-card, .card, .export-box,
+.chart-wrap, .stat-card, .wod-preview-box, .wod-added-row,
+.wod-generator-card {
+  border: 3px solid var(--border2);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: 4px 4px 0 rgba(0,0,0,.5);
+}
+
+.wod-generator-card {
+  background: var(--bg3);
+  border-color: var(--yellow);
+}
+
+/* ---------- 9. Barra de progreso "vida" retro ---------- */
+.progress-wrap {
+  height: 10px;
+  background: var(--bg3);
+  border: 2px solid #000;
+  border-radius: 0;
+  image-rendering: pixelated;
+}
+
+.progress-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--lime) 0px, var(--lime) 6px,
+    var(--lime-dk) 6px, var(--lime-dk) 8px
+  );
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.step-dot {
+  border-radius: 0;
+  width: 10px; height: 10px;
+  border: 2px solid #000;
+}
+.step-dot.done { background: var(--lime); }
+.step-dot.active { background: var(--yellow); }
+
+/* ---------- 10. Tabs ---------- */
+.tabs { border-bottom: 3px solid var(--border2); }
+
+.tab-btn {
+  font-family: var(--font-impact);
+  font-size: 9px;
+  border-bottom: 4px solid transparent;
+}
+
+.tab-btn.active {
+  color: var(--lime);
+  border-bottom-color: var(--lime);
+}
+
+/* ---------- 11. Banners de estado ---------- */
+.status-banner {
+  border: 3px solid #000;
+  border-radius: 0;
+  font-family: var(--mono);
+}
+.status-banner.ok { background: var(--lime-lt); color: var(--lime); border-color: var(--lime); }
+.status-banner.err { background: var(--red-lt); color: var(--red); border-color: var(--red); }
+
+.sync-badge { border-radius: 0; border: 2px solid #000; font-family: var(--mono); }
+
+/* ---------- 12. Overlays / modales ---------- */
+.confirm-sheet {
+  border: 4px solid var(--border2);
+  border-radius: 0;
+  box-shadow: 0 0 0 4px #000, 6px 6px 0 rgba(0,0,0,.6);
+}
+
+.confirm-sheet h3 { font-family: var(--font-impact); font-size: 13px; }
+
+/* ---------- 13. Trainer badge ---------- */
+.trainer-badge {
+  border-radius: 0;
+  border: 2px solid #000;
+  font-family: var(--font-impact);
+  font-size: 9px;
+}
+
+/* ---------- 14. Gráficas ---------- */
+.chart-bar {
+  border-radius: 0;
+  image-rendering: pixelated;
+}
+.chart-bar.active { background: var(--lime); }
+
+/* ---------- 15. Scrollbar retro (opcional, WebKit) ---------- */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border: 2px solid #000; }
