@@ -322,3 +322,100 @@ input:focus, select:focus, textarea:focus {
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg2); }
 ::-webkit-scrollbar-thumb { background: var(--border2); border: 2px solid #000; }
+/* ============================================================
+   AÑADIR AL FINAL de 8bit-theme.css (no sustituye nada, solo se pega debajo)
+   Ajuste de tamaños de texto para mejorar la legibilidad del
+   tema 8-bit: nombres de ejercicios y textos relevantes.
+   Algunos selectores llevan !important porque el HTML original
+   fija el tamaño con style="font-size:...px" en línea, que tiene
+   más prioridad que una clase CSS normal.
+   ============================================================ */
+
+/* Base general: sube un poco el tamaño de partida de toda la app */
+html, body { font-size: 19px; }
+
+/* Nombres de ejercicios en la lista para marcar (paso 1) */
+.ex-chip {
+  font-size: 18px !important;
+  padding: 14px 14px;
+}
+
+/* Nombre de ejercicio dentro de cada tarjeta desplegable (paso 2 / registro) */
+.ex-name {
+  font-size: 17px !important;
+}
+
+/* Etiquetas de campo: "Peso (kg)", "Series", "Reps", "Observaciones"... */
+.field-label {
+  font-size: 14px !important;
+}
+
+/* Cabeceras de categoría: "Calentamiento", "Multiarticular"... */
+.cat-header-title {
+  font-size: 13px !important;
+  letter-spacing: .06em;
+}
+.cat-header-count {
+  font-size: 13px !important;
+}
+
+/* Pestañas: "Nueva sesión", "Mi historial", "Exportar" */
+.tab-btn {
+  font-size: 13px !important;
+}
+
+/* Botones pequeños (Todos, Limpiar, Ver, CSV, etc.) */
+.btn-sm {
+  font-size: 13px !important;
+}
+
+/* Lista de ejercicios dentro del generador de WOD (picker) */
+.wod-picker-item {
+  font-size: 16px !important;
+}
+
+/* Nombre de ejercicio ya añadido al WOD */
+.wod-added-row-name {
+  font-size: 16px !important;
+}
+
+/* Líneas del resumen del WOD generado */
+.wod-preview-line {
+  font-size: 15px !important;
+}
+.wod-preview-title {
+  font-size: 15px !important;
+}
+
+/* Filas del historial: nombre de ejercicio + valores */
+.history-ex-row {
+  font-size: 14px !important;
+}
+
+/* Resumen final de la sesión guardada */
+.sum-name {
+  font-size: 15px !important;
+}
+.sum-vals {
+  font-size: 14px !important;
+}
+
+/* Textos secundarios generales (descripciones, notas) que venían con
+   font-size inline pequeño en el HTML original */
+p[style*="font-size:12px"],
+p[style*="font-size:13px"],
+span[style*="font-size:12px"],
+span[style*="font-size:13px"] {
+  font-size: 15px !important;
+}
+
+/* Inputs y selects: que el texto que escribe el usuario también crezca */
+input, select, textarea {
+  font-size: 17px !important;
+}
+
+/* Botones principales: un poco más grandes para pulsar mejor en móvil */
+.btn {
+  font-size: 13px !important;
+  padding: 15px 18px;
+}
