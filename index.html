@@ -186,11 +186,70 @@
 .wod-added-row{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius);padding:10px 12px}
 .wod-added-row-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .wod-added-row-name{font-size:13px;font-weight:500;color:var(--text)}
+.wod-volume-row-1{display:grid;grid-template-columns:1fr;gap:8px;align-items:end;margin-top:8px}
+
+/* ═════ NUEVO: modo, buscador, filtros, favoritos, barra fija, steppers, descanso ═════ */
+.topbar{display:flex;justify-content:flex-end;min-height:30px;margin-bottom:.25rem}
+.mode-toggle{font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid var(--border2);background:var(--surface);color:var(--text);cursor:pointer;font-family:var(--font);-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.mode-toggle:active{transform:scale(.96)}
+.search-wrap{margin-bottom:8px}
+.pills{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex-shrink:0;font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;border:1.5px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;font-family:var(--font);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.pill.active{background:var(--yellow);color:var(--bg);border-color:var(--yellow)}
+.chip-name{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.type-tag{font-size:10px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--bg3);color:var(--text2)}
+.ex-chip.selected .type-tag{background:rgba(245,197,24,.18);color:var(--yellow)}
+.fav-btn{flex-shrink:0;width:34px;height:34px;border:none;background:transparent;color:var(--text3);font-size:19px;cursor:pointer;-webkit-tap-highlight-color:transparent;line-height:1}
+.fav-btn.on{color:var(--yellow)}
+.empty-note{font-size:13px;color:var(--text2);text-align:center;padding:18px 8px;background:var(--surface);border:1.5px dashed var(--border2);border-radius:var(--radius-lg)}
+.sticky-bar{position:sticky;bottom:calc(var(--sab) + 8px);z-index:20;margin-top:14px;background:var(--bg2);border:1.5px solid var(--border2);border-radius:var(--radius-lg);box-shadow:0 -4px 24px rgba(0,0,0,.35);padding:8px}
+.sticky-row{display:flex;align-items:center;gap:8px}
+.bar-count{flex:1;text-align:left;background:none;border:none;color:var(--text);font-size:13px;font-weight:600;font-family:var(--font);cursor:pointer;padding:8px 4px}
+.bar-count b{font-family:var(--font-impact);font-size:20px;color:var(--lime);margin-right:2px}
+.sel-tray{display:none;flex-wrap:wrap;gap:6px;max-height:140px;overflow:auto;padding:4px 2px 10px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:4px 4px 4px 10px;border-radius:999px;background:var(--yellow-lt);color:var(--yellow);border:1px solid rgba(245,197,24,.3)}
+.tag button{border:none;background:transparent;color:inherit;font-size:15px;cursor:pointer;width:22px;height:22px;line-height:1}
+.ex-title-col{display:flex;flex-direction:column;min-width:0}
+.set-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:8px 10px 10px;margin-bottom:8px}
+.set-card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.set-num{font-size:11px;font-weight:700;color:var(--text2);letter-spacing:.08em;text-transform:uppercase}
+.set-fields{display:grid;gap:6px}
+.mini-btn{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;font-family:var(--font);-webkit-tap-highlight-color:transparent;margin-left:4px}
+.mini-btn:hover{color:var(--yellow);border-color:var(--yellow)}
+.mini-btn.del:hover{color:var(--red);border-color:var(--red)}
+.stepper{display:flex;align-items:stretch;border:1.5px solid var(--border2);border-radius:var(--radius);background:var(--surface2);overflow:hidden}
+.stepper:focus-within{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(245,197,24,.15)}
+.stepper button{width:30px;flex-shrink:0;border:none;background:var(--bg3);color:var(--text);font-size:18px;font-weight:600;cursor:pointer;font-family:var(--font);-webkit-tap-highlight-color:transparent;line-height:1}
+.stepper button:active{background:var(--yellow);color:var(--bg)}
+.stepper input{flex:1;min-width:0;border:none;border-radius:0;background:transparent;text-align:center;padding:11px 2px;box-shadow:none;font-family:var(--mono);font-size:16px;-moz-appearance:textfield}
+.stepper input:focus{box-shadow:none}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.last-hint{display:none;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--text2);background:var(--bg3);border-radius:var(--radius);padding:8px 10px;margin-bottom:8px}
+.last-hint b{color:var(--text);font-family:var(--mono);font-weight:500}
+.ex-tools{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.rest-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:12px;color:var(--text2)}
+.link-btn{align-self:flex-start;background:none;border:none;color:var(--yellow);font-size:13px;font-weight:600;font-family:var(--font);cursor:pointer;padding:2px 0}
+.rest-pill{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--sab) + 92px);z-index:60;align-items:center;gap:10px;background:var(--bg);color:var(--text);border:1.5px solid var(--yellow);border-radius:999px;padding:8px 10px 8px 16px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.rest-pill #rest-time{font-family:var(--font-impact);font-size:20px;color:var(--lime);min-width:48px;text-align:center}
   </style>
-  <link rel="stylesheet" href="8bit-theme.css">
+  <link rel="stylesheet" href="8bit-theme.css" id="theme-8bit">
+  <script>
+    /* Aplica el modo guardado antes de pintar, para evitar parpadeos */
+    (function(){
+      try{
+        var m = localStorage.getItem('theme_mode') || '8bit';
+        document.documentElement.setAttribute('data-mode', m);
+        if(m !== '8bit'){ var l = document.getElementById('theme-8bit'); if(l) l.disabled = true; }
+      }catch(e){}
+    })();
+  </script>
 </head>
 <body>
 <div class="app">
+  <div class="topbar">
+    <button class="mode-toggle" id="mode-toggle" onclick="toggleMode()" aria-label="Cambiar entre modo 8-bit y modo normal">🕹️ 8-bit</button>
+  </div>
   <!-- LOGIN -->
   <div class="screen active" id="s-login">
     <div class="logo-bar">
@@ -328,19 +387,25 @@
           <div class="step-dot active"></div><div class="step-dot"></div>
           <span class="step-text">Paso 1: Elige los ejercicios de hoy</span>
         </div>
-        <p style="font-size:13px;color:var(--text2);margin-bottom:1rem">Toca los que has hecho en esta sesión.</p>
+        <div class="search-wrap">
+          <input type="search" id="ex-search" placeholder="🔍 Buscar ejercicio..." oninput="onBusqueda(this.value)" autocomplete="off">
+        </div>
+        <div class="pills" id="pills"></div>
         <div id="chips-container"></div>
         <div class="wod-generator-card">
   <h3>🏋️ Generador de WOD</h3>
   <p>Crea un WOD personalizado y añádelo directamente a tu sesión de hoy.</p>
   <button class="btn btn-primary btn-sm" onclick="openWodOverlay()">Generar WOD</button>
 </div>
-        <div class="btn-row">
-          <button class="btn btn-sm" onclick="selectAll()">Todos</button>
-          <button class="btn btn-sm btn-ghost" onclick="clearAll()">Limpiar</button>
-          <button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="goToRegister()">Continuar</button>
-        </div>
         <div class="status-banner" id="banner-chips"></div>
+        <div class="sticky-bar">
+          <div class="sel-tray" id="sel-tray"></div>
+          <div class="sticky-row">
+            <button class="bar-count" onclick="toggleTray()"><b id="sel-count">0</b> <span id="sel-count-lbl">ejercicios</span> <span id="tray-chev">▴</span></button>
+            <button class="btn btn-ghost btn-sm" onclick="clearAll()">Limpiar</button>
+            <button class="btn btn-primary btn-sm" onclick="goToRegister()">Continuar →</button>
+          </div>
+        </div>
       </div>
 
       <div id="paso-2" style="display:none">
@@ -357,11 +422,13 @@
           <textarea id="obs-general" placeholder="¿Cómo te has sentido hoy?"></textarea>
         </div>
 
-        <div style="margin-top:1rem;display:flex;gap:8px">
-          <button class="btn btn-sm btn-ghost" onclick="volverPaso1()">Volver</button>
-          <button class="btn btn-green" style="flex:1" onclick="submitSession()">Enviar sesión</button>
+        <div class="status-banner" id="banner-submit" style="margin-top:12px"></div>
+        <div class="sticky-bar">
+          <div class="sticky-row">
+            <button class="btn btn-sm btn-ghost" onclick="volverPaso1()">‹ Volver</button>
+            <button class="btn btn-green" style="flex:1" onclick="submitSession()">Enviar sesión</button>
+          </div>
         </div>
-        <div class="status-banner" id="banner-submit"></div>
       </div>
     </div>
 
@@ -480,6 +547,13 @@
     </div>
   </div>
 </div>
+
+  <!-- TEMPORIZADOR DE DESCANSO -->
+  <div class="rest-pill" id="rest-pill">
+    <span>⏱</span><span id="rest-time">0:00</span>
+    <button class="mini-btn" onclick="restAdd(15)">+15s</button>
+    <button class="mini-btn del" onclick="restStop()">✕</button>
+  </div>
 
   <!-- OVERLAY BORRAR -->
   <div class="confirm-overlay" id="delete-overlay">
@@ -639,6 +713,39 @@ const CARDIO_FIELDS = {
     {key:'tiempo', label:'Tiempo min'}
   ]
 };
+/* TIPOS DE EJERCICIO (no se añaden al objeto del ejercicio para no cambiar lo que se envía a Sheets)
+   fuerza   → peso + series + reps
+   corporal → series + reps (peso solo si pulsas "Añadir peso extra")
+   tiempo   → series + minutos/segundos
+   cardio   → campos propios de CARDIO_FIELDS
+   check    → solo se marca como hecho (Calentamiento / Estiramientos)
+   Para cambiar el tipo de un ejercicio, mueve su id a la lista que corresponda. */
+const BODYWEIGHT_IDS = ['burpees','burpees-otbox','burpees-otbar','burpees-pullup','box-jumps','box-jumps-over','dominadas','dom-butterfly','rings-pullup','rings-press','push-ups','rings-PU','rings-PU-arc','toes-to-bar','muscle-ups','ring-muscle-ups','hspu','rope-climb','wall-walk','hollow-rock'];
+const TIMED_IDS = ['planks','comba','pino-pared','bear-walks'];
+const TIPOS = {};
+EXERCISES.forEach(e => {
+  TIPOS[e.id] = (e.cat === 'Calentamiento' || e.cat === 'Estiramientos') ? 'check'
+    : CARDIO_FIELDS[e.id] ? 'cardio'
+    : TIMED_IDS.includes(e.id) ? 'tiempo'
+    : BODYWEIGHT_IDS.includes(e.id) ? 'corporal' : 'fuerza';
+});
+const tipoOf = id => TIPOS[id] || 'fuerza';
+const TIPO_TAG = { corporal:'sin peso', tiempo:'tiempo', cardio:'cardio' };
+const exById = id => EXERCISES.find(e => e.id === id);
+const exByNombre = n => EXERCISES.find(e => e.nombre === n);
+
+// ===================== MODO 8-BIT / NORMAL =====================
+function currentMode(){ return document.documentElement.getAttribute('data-mode') || '8bit'; }
+function applyMode(m){
+  document.documentElement.setAttribute('data-mode', m);
+  const link = document.getElementById('theme-8bit');
+  if (link) link.disabled = (m !== '8bit');
+  try { localStorage.setItem('theme_mode', m); } catch(e){}
+  const b = document.getElementById('mode-toggle');
+  if (b) b.textContent = (m === '8bit') ? '🕹️ 8-bit' : '✨ Normal';
+}
+function toggleMode(){ applyMode(currentMode() === '8bit' ? 'normal' : '8bit'); }
+
 // ===================== GENERADOR DE WOD v2 =====================
 
 const WOD_FORMATS = {
@@ -724,21 +831,19 @@ function renderWodExercisePicker(){
     : '<p style="font-size:12px;color:var(--text2)">No hay más ejercicios en las categorías elegidas.</p>';
 }
 
+function wodMakeItem(ex){
+  const tipo = tipoOf(ex.id);
+  const item = { id: ex.id, nombre: ex.nombre, cat: ex.cat, isCardio: tipo === 'cardio' };
+  if (tipo === 'cardio') { item.distancia = 200; item.calorias = 10; item.tiempomin = 1; item.tiemposeg = 0; }
+  else if (tipo === 'tiempo') { item.segs = 30; }
+  else { item.reps = WOD_DEFAULT_REPS[ex.cat] || 10; item.peso = 0; }
+  return item;
+}
+
 function wodAddExercise(id){
   const ex = EXERCISES.find(e => e.id === id);
   if (!ex || wodState.items.some(it => it.id === id)) return;
-  const isCardio = !!CARDIO_FIELDS[ex.id];
-  const item = { id: ex.id, nombre: ex.nombre, cat: ex.cat, isCardio };
-  if (isCardio) {
-    item.distancia = 200;
-    item.calorias = 10;
-    item.tiempomin = 1;
-    item.tiemposeg = 0;
-  } else {
-    item.reps = WOD_DEFAULT_REPS[ex.cat] || 10;
-    item.peso = 0;
-  }
-  wodState.items.push(item);
+  wodState.items.push(wodMakeItem(ex));
   renderWodExercisePicker();
   renderWodAddedList();
   renderWodPreview();
@@ -747,11 +852,7 @@ function wodAddExercise(id){
 function wodAddExerciseSilent(id){
   const ex = EXERCISES.find(e => e.id === id);
   if (!ex) return;
-  const isCardio = !!CARDIO_FIELDS[ex.id];
-  const item = { id: ex.id, nombre: ex.nombre, cat: ex.cat, isCardio };
-  if (isCardio) { item.distancia = 200; item.calorias = 10; item.tiempomin = 1; item.tiemposeg = 0; }
-  else { item.reps = WOD_DEFAULT_REPS[ex.cat] || 10; item.peso = 0; }
-  wodState.items.push(item);
+  wodState.items.push(wodMakeItem(ex));
 }
 
 function wodRemoveExercise(id){
@@ -792,9 +893,10 @@ function renderWodAddedList(){
       <button class="btn-del-set" style="width:auto;padding:0 8px" onclick="wodMoveItem('${it.id}',1)" ${i === wodState.items.length - 1 ? 'disabled' : ''} title="Bajar">↓</button>
       <button class="btn-del-set" onclick="wodRemoveExercise('${it.id}')" title="Quitar">×</button>
     `;
+    const hdr = `<div class="wod-added-row-hdr"><span class="wod-added-row-name">${it.nombre}</span><div style="display:flex;gap:4px">${moveButtons}</div></div>`;
+    const tipo = tipoOf(it.id);
     if (it.isCardio) {
-      return `<div class="wod-added-row">
-        <div class="wod-added-row-hdr"><span class="wod-added-row-name">${it.nombre}</span><div style="display:flex;gap:4px">${moveButtons}</div></div>
+      return `<div class="wod-added-row">${hdr}
         <div class="wod-volume-row">
           <div><label class="field-label">Distancia (m)</label><input type="number" min="0" value="${it.distancia || 0}" oninput="wodUpdateItemField('${it.id}','distancia',this.value)"></div>
           <div><label class="field-label">Calorías</label><input type="number" min="0" value="${it.calorias || 0}" oninput="wodUpdateItemField('${it.id}','calorias',this.value)"></div>
@@ -802,8 +904,17 @@ function renderWodAddedList(){
         </div>
       </div>`;
     }
-    return `<div class="wod-added-row">
-      <div class="wod-added-row-hdr"><span class="wod-added-row-name">${it.nombre}</span><div style="display:flex;gap:4px">${moveButtons}</div></div>
+    if (tipo === 'tiempo') {
+      return `<div class="wod-added-row">${hdr}
+        <div class="wod-volume-row-1"><div><label class="field-label">Segundos por ronda</label><input type="number" min="0" value="${it.segs || 0}" oninput="wodUpdateItemField('${it.id}','segs',this.value)"></div></div>
+      </div>`;
+    }
+    if (tipo === 'corporal') {
+      return `<div class="wod-added-row">${hdr}
+        <div class="wod-volume-row-1"><div><label class="field-label">Reps/ronda</label><input type="number" min="0" value="${it.reps || 0}" oninput="wodUpdateItemField('${it.id}','reps',this.value)"></div></div>
+      </div>`;
+    }
+    return `<div class="wod-added-row">${hdr}
       <div class="wod-volume-row-2">
         <div><label class="field-label">Reps/ronda</label><input type="number" min="0" value="${it.reps || 0}" oninput="wodUpdateItemField('${it.id}','reps',this.value)"></div>
         <div><label class="field-label">Peso (kg)</label><input type="number" min="0" step="0.5" value="${it.peso || 0}" oninput="wodUpdateItemField('${it.id}','peso',this.value)"></div>
@@ -828,7 +939,7 @@ function wodRandomize(){
 function wodCalcVolumen(){
   const rounds = wodEffectiveRounds();
   return wodState.items.reduce((tot, it) => {
-    if (it.isCardio) return tot;
+    if (tipoOf(it.id) !== 'fuerza') return tot;
     return tot + (parseFloat(it.peso) || 0) * rounds * (parseFloat(it.reps) || 0);
   }, 0);
 }
@@ -853,7 +964,8 @@ function renderWodPreview(){
       if (it.tiempomin) parts.push(`${it.tiempomin} min`);
       return `${it.nombre}: ${parts.join(' / ')}`;
     }
-    return `${it.reps} ${it.nombre}${it.peso ? ` @ ${it.peso}kg` : ''}`;
+    if (tipoOf(it.id) === 'tiempo') return `${it.segs || 0}s ${it.nombre}`;
+    return `${it.reps} ${it.nombre}${(tipoOf(it.id) === 'fuerza' && it.peso) ? ` @ ${it.peso}kg` : ''}`;
   });
   slot.innerHTML = `
     <div class="wod-preview-box">
@@ -922,17 +1034,36 @@ function useWodInSession(){
 
   selected.clear();
   exSets = {};
+  exLastre = {};
   warmupDone = {};
 
   wodState.items.forEach(it => {
     selected.add(it.id);
+    const tipo = tipoOf(it.id);
     if (it.isCardio) {
-      exSets[it.id] = [{
-        distancia: (parseFloat(it.distancia) || 0) * rounds || '',
-        calorias: (parseFloat(it.calorias) || 0) * rounds || '',
-        tiempomin: it.tiempomin ? (parseFloat(it.tiempomin) || 0) * rounds : '',
-        tiemposeg: 0
-      }];
+      // se rellenan los campos reales de cada ejercicio de cardio (antes usaban claves que no coincidían)
+      const st = {};
+      CARDIO_FIELDS[it.id].forEach(f => {
+        if (f.key === 'distancia') {
+          const total = (parseFloat(it.distancia) || 0) * rounds;       // el WOD define metros
+          st.distancia = f.label.includes('km') ? Math.round(total / 10) / 100 : total;
+        } else if (f.key === 'calorias') {
+          st.calorias = (parseFloat(it.calorias) || 0) * rounds;
+        } else if (f.key === 'tiempo') {
+          st.tiempo = (parseFloat(it.tiempomin) || 0) * rounds;
+        } else if (f.key === 'tiempo_min' || f.key === 'tiempo_seg') {
+          const totSeg = Math.round((parseFloat(it.tiempomin) || 0) * 60 * rounds);
+          st.tiempo_min = Math.floor(totSeg / 60);
+          st.tiempo_seg = totSeg % 60;
+        }
+      });
+      Object.keys(st).forEach(k => { if (!st[k]) st[k] = ''; });
+      exSets[it.id] = [st];
+    } else if (tipo === 'tiempo') {
+      const segs = parseFloat(it.segs) || 0;
+      exSets[it.id] = [{ series: rounds, tiempo_min: Math.floor(segs / 60) || '', tiempo_seg: (segs % 60) || '' }];
+    } else if (tipo === 'corporal') {
+      exSets[it.id] = [{ series: rounds, reps: parseFloat(it.reps) || 0 }];
     } else {
       exSets[it.id] = [{ peso: parseFloat(it.peso) || 0, series: rounds, reps: parseFloat(it.reps) || 0 }];
     }
@@ -958,7 +1089,12 @@ let pendingDeleteId = null;
 let warmupDone = {};
 let trainerOpenClient = null;
 let exSets = {};
+let exLastre = {};
 let entryOrder = [];
+let filtro = 'todos';
+let busqueda = '';
+let favs = new Set();
+let recientes = [];
 
 const QUEUEKEY = 'entreno_sync_queue';
 
@@ -1138,6 +1274,10 @@ async function loginCliente() {
     document.getElementById('panel-nombre').textContent = clientName;
     document.getElementById('panel-avatar').textContent = initials(clientName);
     selected.clear();
+    filtro = 'todos'; busqueda = '';
+    const sb = document.getElementById('ex-search'); if (sb) sb.value = '';
+    cargarPrefs();
+    renderPills();
     renderChips();
     showTab('nueva');
     goTo('s-panel');
@@ -1149,6 +1289,7 @@ async function loginCliente() {
 }
 
 function logout() {
+  restStop();
   clientName = '';
   setAuthToken('');
   document.getElementById('client-name').value = '';
@@ -1159,21 +1300,64 @@ function logout() {
 document.getElementById('client-name').addEventListener('keydown', e => { if (e.key === 'Enter') loginCliente(); });
 document.getElementById('client-pin')?.addEventListener('keydown', e => { if (e.key === 'Enter') loginCliente(); });
 
+function prefKey(p){ return p + '_' + (clientName || '').toLowerCase(); }
+function cargarPrefs(){
+  try { favs = new Set(JSON.parse(localStorage.getItem(prefKey('fav')) || '[]')); } catch(e){ favs = new Set(); }
+  try { recientes = JSON.parse(localStorage.getItem(prefKey('rec')) || '[]'); } catch(e){ recientes = []; }
+}
+function guardarPrefs(){
+  try {
+    localStorage.setItem(prefKey('fav'), JSON.stringify([...favs]));
+    localStorage.setItem(prefKey('rec'), JSON.stringify(recientes));
+  } catch(e){}
+}
+function toggleFav(id){ favs.has(id) ? favs.delete(id) : favs.add(id); guardarPrefs(); renderChips(); }
+function norm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+
+function renderPills(){
+  const cats = [...new Set(EXERCISES.map(e=>e.cat))].filter(c=>c!=='Estiramientos');
+  const items = [{k:'todos',l:'Todos'},{k:'fav',l:'⭐ Favoritos'},{k:'rec',l:'🕘 Recientes'}, ...cats.map(c=>({k:c,l:c}))];
+  const box = document.getElementById('pills');
+  if (box) box.innerHTML = items.map(i=>`<button class="pill ${filtro===i.k?'active':''}" data-k="${i.k}" onclick="setFiltro(this.dataset.k)">${i.l}</button>`).join('');
+}
+function setFiltro(k){ filtro = k; renderPills(); renderChips(); }
+function onBusqueda(v){ busqueda = v; renderChips(); }
+
+function chipHTML(ex){
+  const sel = selected.has(ex.id);
+  const tag = TIPO_TAG[tipoOf(ex.id)] ? `<span class="type-tag">${TIPO_TAG[tipoOf(ex.id)]}</span>` : '';
+  const fav = favs.has(ex.id);
+  return `<div class="ex-chip ${sel?'selected':''}" id="chip-${ex.id}" onclick="toggleChip('${ex.id}')"><span class="chip-check"></span><span class="chip-name"><span>${ex.nombre}</span>${tag}</span><button class="fav-btn ${fav?'on':''}" onclick="event.stopPropagation();toggleFav('${ex.id}')" aria-label="Favorito">${fav?'★':'☆'}</button></div>`;
+}
+
 function renderChips(){
-  const cats = [...new Set(EXERCISES.map(e=>e.cat))];
+  const cont = document.getElementById('chips-container');
+  if (!cont) return;
+  const q = norm(busqueda.trim());
+  let lista = EXERCISES.filter(e=>e.cat!=='Estiramientos');
+  if (filtro === 'fav') lista = lista.filter(e=>favs.has(e.id));
+  else if (filtro === 'rec') lista = recientes.map(exById).filter(e=>e && e.cat!=='Estiramientos');
+  else if (filtro !== 'todos') lista = lista.filter(e=>e.cat===filtro);
+  if (q) lista = lista.filter(e=>norm(e.nombre).includes(q) || norm(e.cat).includes(q));
+
   let html = '';
-  cats.forEach(cat=>{
-    if(cat === 'Estiramientos') return;
-    const exs = EXERCISES.filter(e=>e.cat===cat);
-    const n = exs.filter(e=>selected.has(e.id)).length;
-    html += `<div class="cat-block"><div class="cat-header"><span class="cat-header-title">${cat}</span><span class="cat-header-count">${n} seleccionad${n===1?'o':'os'}</span></div><div class="chips-wrap">`;
-    exs.forEach(ex=>{
-      const sel = selected.has(ex.id);
-      html += `<div class="ex-chip ${sel?'selected':''}" id="chip-${ex.id}" onclick="toggleChip('${ex.id}')"><span class="chip-check"></span><span>${ex.nombre}</span></div>`;
+  if (!lista.length) {
+    const msg = q ? 'No hay ejercicios con esa búsqueda.'
+      : filtro==='fav' ? 'Toca la ☆ de un ejercicio para tenerlo aquí a mano.'
+      : filtro==='rec' ? 'Aquí aparecerán los ejercicios de tus últimas sesiones.'
+      : 'No hay ejercicios.';
+    html = `<div class="empty-note">${msg}</div>`;
+  } else if (filtro === 'rec' && !q) {
+    html = `<div class="cat-block"><div class="cat-header"><span class="cat-header-title">Recientes</span></div><div class="chips-wrap">${lista.map(chipHTML).join('')}</div></div>`;
+  } else {
+    [...new Set(lista.map(e=>e.cat))].forEach(cat=>{
+      const exs = lista.filter(e=>e.cat===cat);
+      const n = exs.filter(e=>selected.has(e.id)).length;
+      html += `<div class="cat-block"><div class="cat-header"><span class="cat-header-title">${cat}</span><span class="cat-header-count">${n} seleccionad${n===1?'o':'os'}</span></div><div class="chips-wrap">${exs.map(chipHTML).join('')}</div></div>`;
     });
-    html += `</div></div>`;
-  });
-  if(document.getElementById('chips-container')) document.getElementById('chips-container').innerHTML = html;
+  }
+  cont.innerHTML = html;
+  updateBar();
 }
 
 function toggleChip(id){
@@ -1181,7 +1365,23 @@ function toggleChip(id){
   renderChips();
 }
 
-function selectAll(){ EXERCISES.forEach(e=>selected.add(e.id)); renderChips(); }
+function updateBar(){
+  const n = selected.size;
+  const c = document.getElementById('sel-count'); if (c) c.textContent = n;
+  const l = document.getElementById('sel-count-lbl'); if (l) l.textContent = n===1 ? 'ejercicio' : 'ejercicios';
+  const tray = document.getElementById('sel-tray');
+  if (tray) {
+    if (!n) tray.style.display = 'none';
+    tray.innerHTML = EXERCISES.filter(e=>selected.has(e.id)).map(e=>`<span class="tag">${e.nombre}<button onclick="toggleChip('${e.id}')" aria-label="Quitar">×</button></span>`).join('');
+  }
+}
+function toggleTray(){
+  const tray = document.getElementById('sel-tray');
+  if (!selected.size) return;
+  const abrir = tray.style.display !== 'flex';
+  tray.style.display = abrir ? 'flex' : 'none';
+  document.getElementById('tray-chev').textContent = abrir ? '▾' : '▴';
+}
 function clearAll(){ selected.clear(); renderChips(); }
 
 function goToRegister(){
@@ -1193,6 +1393,7 @@ function goToRegister(){
     hideBanner('banner-chips');
     warmupDone = {};
     exSets = {};
+    exLastre = {};
     renderEntries();
     const p1 = document.getElementById('paso-1');
     const p2 = document.getElementById('paso-2');
@@ -1210,41 +1411,69 @@ function volverPaso1(){
   document.getElementById('paso-1').style.display = 'block';
 }
 
+function camposDe(id){
+  const tipo = tipoOf(id);
+  const P = {key:'peso',  label:'Peso kg', step:2.5};
+  const S = {key:'series',label:'Series',  step:1};
+  const R = {key:'reps',  label:'Reps',    step:1};
+  if (tipo === 'fuerza')   return [P,S,R];
+  if (tipo === 'corporal') return exLastre[id] ? [P,S,R] : [S,R];
+  if (tipo === 'tiempo')   return [S,{key:'tiempo_min',label:'Min',step:1},{key:'tiempo_seg',label:'Seg',step:5}];
+  return CARDIO_FIELDS[id].map(f=>({
+    key:f.key, label:f.label,
+    step: f.key==='tiempo_seg' ? 5 : f.key==='distancia' ? (f.label.includes('km') ? 0.5 : 50) : f.key==='calorias' ? 5 : 1
+  }));
+}
+
 function renderSetsDOM(id){
   const cont = document.getElementById(`sets-cont-${id}`);
   if(!cont) return;
   const sets = exSets[id] || [];
-  const cardioCfg = CARDIO_FIELDS[id];
-  if(cardioCfg){
-    cont.innerHTML = sets.map((st,i)=>{
-      const inputs = cardioCfg.map(f => {
-        const val = st[f.key] || '';
-        const step = f.key === 'tiempo_seg' ? '1' : '0.1';
-        return `<div>
-          <label class="field-label">${f.label}</label>
-          <input type="number" value="${val}" placeholder="0" min="0" step="${step}" inputmode="decimal" oninput="updateSet('${id}',${i},'${f.key}',this.value)">
-        </div>`;
-      }).join('');
-      return `<div class="set-row">${inputs}</div>`;
-    }).join('');
-    return;
-  }
+  const campos = camposDe(id);
+  cont.innerHTML = sets.map((st,i)=>`
+    <div class="set-card">
+      <div class="set-card-hdr">
+        <span class="set-num">Set ${i+1}</span>
+        <div>
+          <button class="mini-btn" onclick="dupSet('${id}',${i})" title="Duplicar este set">⧉ Copiar</button>
+          ${sets.length>1 ? `<button class="mini-btn del" onclick="removeSet('${id}',${i})" aria-label="Eliminar set">×</button>` : ''}
+        </div>
+      </div>
+      <div class="set-fields" style="grid-template-columns:repeat(${campos.length},minmax(0,1fr))">
+        ${campos.map(f=>`
+          <div>
+            <label class="field-label">${f.label}</label>
+            <div class="stepper">
+              <button type="button" onclick="stepSet('${id}',${i},'${f.key}',-1,${f.step})" aria-label="Menos">−</button>
+              <input type="number" id="in-${id}-${i}-${f.key}" value="${st[f.key] ?? ''}" placeholder="0" min="0" step="any" inputmode="decimal" onfocus="this.select()" oninput="updateSet('${id}',${i},'${f.key}',this.value)">
+              <button type="button" onclick="stepSet('${id}',${i},'${f.key}',1,${f.step})" aria-label="Más">+</button>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
 
-  cont.innerHTML = sets.map((st,i)=>{
-    return `<div class="set-row">
-      <div>${i===0?'<label class="field-label">Peso kg</label>':''}<input type="number" value="${st.peso||''}" placeholder="0" min="0" step="0.5" inputmode="decimal" oninput="updateSet('${id}',${i},'peso',this.value)"></div>
-      <div>${i===0?'<label class="field-label">Series</label>':''}<input type="number" value="${st.series||''}" placeholder="0" min="0" inputmode="numeric" oninput="updateSet('${id}',${i},'series',this.value)"></div>
-      <div>${i===0?'<label class="field-label">Reps</label>':''}<input type="number" value="${st.reps||''}" placeholder="0" min="0" inputmode="numeric" oninput="updateSet('${id}',${i},'reps',this.value)"></div>
-      <button class="btn-del-set" onclick="removeSet('${id}',${i})" title="Eliminar set">${i===0?'×':'×'}</button>
-    </div>`;
-  }).join('');
+function stepSet(id, idx, key, dir, step){
+  if(!exSets[id]) exSets[id] = [];
+  if(!exSets[id][idx]) exSets[id][idx] = {};
+  const cur = parseFloat(exSets[id][idx][key]) || 0;
+  const v = Math.max(0, Math.round((cur + dir*step)*100)/100);
+  exSets[id][idx][key] = v;
+  const inp = document.getElementById(`in-${id}-${idx}-${key}`);
+  if(inp) inp.value = v;
+  checkDot(id);
 }
 
 function addSet(id){
   if(!exSets[id]) exSets[id] = [];
-  const cardioCfg = CARDIO_FIELDS[id];
-  const empty = cardioCfg ? cardioCfg.reduce((o,f)=>(o[f.key]='',o), {peso:'',series:'',reps:''}) : {peso:'',series:'',reps:''};
-  exSets[id].push(empty);
+  exSets[id].push({});
+  renderSetsDOM(id);
+  checkDot(id);
+}
+
+function dupSet(id, idx){
+  if(!exSets[id] || !exSets[id][idx]) return;
+  exSets[id].splice(idx+1, 0, {...exSets[id][idx]});
   renderSetsDOM(id);
   checkDot(id);
 }
@@ -1252,6 +1481,7 @@ function addSet(id){
 function removeSet(id, idx){
   if(!exSets[id]) return;
   exSets[id].splice(idx,1);
+  if(!exSets[id].length) exSets[id] = [{}];
   renderSetsDOM(id);
   checkDot(id);
 }
@@ -1260,6 +1490,15 @@ function updateSet(id, idx, field, val){
   if(!exSets[id]) exSets[id] = [];
   if(!exSets[id][idx]) exSets[id][idx] = {};
   exSets[id][idx][field] = val;
+  checkDot(id);
+}
+
+function toggleLastre(id){
+  exLastre[id] = !exLastre[id];
+  if(!exLastre[id]) (exSets[id]||[]).forEach(st=>{ st.peso=''; });
+  const b = document.getElementById(`lastre-${id}`);
+  if(b) b.textContent = exLastre[id] ? '− Quitar peso extra' : '＋ Añadir peso extra (lastre)';
+  renderSetsDOM(id);
   checkDot(id);
 }
 
@@ -1306,19 +1545,34 @@ function renderEntries(){
           </div>
         </div>`;
       }else if(cat!=='Estiramientos'){
-        if(!exSets[ex.id]) exSets[ex.id] = [{}];
+        if(!exSets[ex.id] || !exSets[ex.id].length) exSets[ex.id] = [{}];
+        const tipo = tipoOf(ex.id);
+        if(tipo==='corporal' && exSets[ex.id].some(st=>parseFloat(st.peso)>0)) exLastre[ex.id] = true;
         const isLast = entryOrder[entryOrder.length - 1] === ex.id;
+        const tag = TIPO_TAG[tipo] ? `<span class="type-tag">${TIPO_TAG[tipo]}</span>` : '';
+        const lastreBtn = tipo==='corporal'
+          ? `<button class="link-btn" id="lastre-${ex.id}" onclick="toggleLastre('${ex.id}')">${exLastre[ex.id] ? '− Quitar peso extra' : '＋ Añadir peso extra (lastre)'}</button>` : '';
         html += `<div class="ex-entry" id="entry-wrap-${ex.id}">
           <div class="ex-entry-hdr" onclick="toggleEntry('${ex.id}')">
-            <div class="ex-left"><div class="status-dot" id="dot-${ex.id}"></div><span class="ex-name">${ex.nombre}</span></div>
+            <div class="ex-left"><div class="status-dot" id="dot-${ex.id}"></div><span class="ex-name">${ex.nombre} ${tag}</span></div>
             <span class="chevron" id="chev-${ex.id}">›</span>
           </div>
           <div class="ex-body" id="body-${ex.id}">
+            <div class="last-hint" id="hint-${ex.id}"></div>
             <div id="sets-cont-${ex.id}"></div>
-            <button class="btn-add-set" onclick="addSet('${ex.id}')">Añadir set</button>
+            <button class="btn-add-set" onclick="addSet('${ex.id}')">＋ Añadir set</button>
+            <div class="ex-tools">
+              ${lastreBtn}
+              <div class="rest-row"><span>⏱ Descanso:</span>
+                <button class="mini-btn" onclick="restStart(30)">30s</button>
+                <button class="mini-btn" onclick="restStart(60)">1:00</button>
+                <button class="mini-btn" onclick="restStart(90)">1:30</button>
+                <button class="mini-btn" onclick="restStart(120)">2:00</button>
+              </div>
+            </div>
             <label class="field-label">Observaciones</label>
             <textarea id="o-${ex.id}" placeholder="Sensaciones, dificultad..." oninput="checkDot('${ex.id}')"></textarea>
-            <button class="btn-next-ex" onclick="nextExercise('${ex.id}')">${isLast ? 'Ir a observaciones generales' : 'Siguiente ejercicio'}</button>
+            <button class="btn-next-ex" onclick="nextExercise('${ex.id}')">${isLast ? 'Ir a observaciones generales ›' : 'Siguiente ejercicio ›'}</button>
           </div>
         </div>`;
       }
@@ -1326,7 +1580,13 @@ function renderEntries(){
   });
   document.getElementById('register-container').innerHTML = html;
   openEntry = null;
-  sel.filter(e=>e.cat!=='Calentamiento' && e.cat!=='Estiramientos').forEach(ex=>renderSetsDOM(ex.id));
+  entryOrder.forEach(id=>{ renderSetsDOM(id); renderHint(id); checkDot(id); });
+  if(entryOrder.length){
+    const first = entryOrder[0];
+    openEntry = first;
+    document.getElementById(`body-${first}`)?.classList.add('open');
+    document.getElementById(`chev-${first}`)?.classList.add('open');
+  }
 }
 
 function toggleEntry(id){
@@ -1346,10 +1606,101 @@ function checkDot(id){
     filled = warmupDone[id] !== false;
   }else{
     const sets = exSets[id] || [];
-    filled = sets.some(st => Object.values(st).some(v => v !== '' && v !== undefined)) || !!document.getElementById(`o-${id}`)?.value?.trim();
+    const vacio = v => v === '' || v === undefined || v === null || v === 0 || v === '0';
+    filled = sets.some(st => Object.values(st).some(v => !vacio(v))) || !!document.getElementById(`o-${id}`)?.value?.trim();
   }
   const dot = document.getElementById(`dot-${id}`);
   if(dot) dot.className = `status-dot ${filled ? 'ok' : ''}`;
+}
+
+// ── "Última vez" de cada ejercicio (usa el historial que ya se carga al entrar) ──
+function ultimaVez(ex){
+  const ses = cacheGet('hist_' + clientName);
+  if(!ses) return null;
+  for(const s of ses){
+    const rows = (s.ejercicios||[]).filter(r=>r.nombre===ex.nombre && (r.peso||r.series||r.reps||r.tiempo||r.distancia||r.calorias));
+    if(rows.length) return {fecha:s.fecha, rows};
+  }
+  return null;
+}
+function rowToSet(id, r){
+  const tipo = tipoOf(id);
+  const st = {};
+  let m = r.tiempo_min, sg = r.tiempo_seg;
+  if((m===undefined||m===null||m==='') && (sg===undefined||sg===null||sg==='') && r.tiempo && String(r.tiempo).includes(':')){
+    const p = String(r.tiempo).split(':');
+    m = parseInt(p[0],10)||0; sg = parseInt(p[1],10)||0;
+  }
+  if(tipo==='fuerza' || tipo==='corporal'){ st.peso = r.peso||''; st.series = r.series||''; st.reps = r.reps||''; }
+  else if(tipo==='tiempo'){ st.series = r.series||''; st.tiempo_min = m||''; st.tiempo_seg = sg||''; }
+  else if(tipo==='cardio'){
+    CARDIO_FIELDS[id].forEach(f=>{
+      if(f.key==='tiempo_min') st.tiempo_min = m||'';
+      else if(f.key==='tiempo_seg') st.tiempo_seg = sg||'';
+      else st[f.key] = r[f.key] ?? '';
+    });
+  }
+  return st;
+}
+function renderHint(id){
+  const box = document.getElementById(`hint-${id}`); if(!box) return;
+  const ex = exById(id);
+  const ult = ultimaVez(ex);
+  if(!ult){ box.style.display='none'; return; }
+  const partes = ult.rows.map((r,i)=>(ult.rows.length>1?`S${i+1} `:'') + formatSumVals(id, r)).filter(Boolean);
+  const d = parseFechaSesion(ult.fecha);
+  const cuando = d ? d.toLocaleDateString('es-ES',{day:'numeric',month:'short'}) : '';
+  box.style.display = 'flex';
+  box.innerHTML = `<span>Última vez${cuando?` (${cuando})`:''}: <b>${partes.join(' · ')}</b></span><button class="mini-btn" onclick="copiarUltima('${id}')">Usar</button>`;
+}
+function copiarUltima(id){
+  const ult = ultimaVez(exById(id)); if(!ult) return;
+  exSets[id] = ult.rows.map(r=>rowToSet(id, r));
+  if(tipoOf(id)==='corporal' && exSets[id].some(st=>parseFloat(st.peso)>0)){
+    exLastre[id] = true;
+    const b = document.getElementById(`lastre-${id}`); if(b) b.textContent = '− Quitar peso extra';
+  }
+  renderSetsDOM(id);
+  checkDot(id);
+}
+
+// ── Temporizador de descanso ──
+let restEnd = 0, restTimer = null, audioCtx = null;
+function beep(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.frequency.value = 880; g.gain.value = .15;
+    o.start(); setTimeout(()=>o.stop(), 250);
+  }catch(e){}
+}
+function restRun(){ clearInterval(restTimer); restTimer = setInterval(restTick, 250); restTick(); }
+function restStart(s){
+  restEnd = Date.now() + s*1000;
+  document.getElementById('rest-pill').style.display = 'flex';
+  restRun();
+}
+function restAdd(s){
+  restEnd = Math.max(restEnd, Date.now()) + s*1000;
+  document.getElementById('rest-pill').style.display = 'flex';
+  restRun();
+}
+function restStop(){
+  clearInterval(restTimer); restTimer = null;
+  const p = document.getElementById('rest-pill'); if(p) p.style.display = 'none';
+}
+function restTick(){
+  const left = Math.ceil((restEnd - Date.now())/1000);
+  if(left <= 0){
+    clearInterval(restTimer); restTimer = null;
+    document.getElementById('rest-time').textContent = '¡Ya!';
+    beep();
+    if(navigator.vibrate) try{ navigator.vibrate([200,100,200]); }catch(e){}
+    setTimeout(()=>{ if(!restTimer) document.getElementById('rest-pill').style.display = 'none'; }, 3000);
+    return;
+  }
+  document.getElementById('rest-time').textContent = `${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
 }
 
 function cardioRitmo(id, vals){
@@ -1361,28 +1712,50 @@ function cardioRitmo(id, vals){
   return null;
 }
 
+function tiempoDe(ej){
+  let m = ej.tiempo_min, s = ej.tiempo_seg;
+  const vacio = v => v===undefined || v===null || v==='';
+  if(vacio(m) && vacio(s) && ej.tiempo){
+    const p = String(ej.tiempo).split(':');
+    if(p.length >= 2){ m = parseInt(p[0],10)||0; s = parseInt(p[1],10)||0; }
+    else return null;
+  }
+  m = parseInt(m)||0; s = parseInt(s)||0;
+  return (m||s) ? `${m}:${String(s).padStart(2,'0')}` : null;
+}
+
 function formatSumVals(exId, ej){
   const exDef = EXERCISES.find(e=>e.id===exId);
   if(exDef?.cat==='Calentamiento' || exDef?.cat==='Estiramientos') return '';
+  const tipo = exDef ? tipoOf(exId) : 'fuerza';
   const cfg = CARDIO_FIELDS[exId];
   if(cfg){
     if(exId==='running' || exId==='swim'){
-  let min = ej.tiempo_min;
-  let seg = ej.tiempo_seg;
-  if((min===undefined || min===null) && ej.tiempo){
-    const partes = String(ej.tiempo).split(':');
-    min = parseInt(partes[0],10) || 0;
-    seg = parseInt(partes[1],10) || 0;
-  }
-  min = min || 0;
-  seg = seg || 0;
-  return `${min}:${String(seg).padStart(2,'0')} min ${ej.distancia||0}${exId==='running'?' km':' m'}`;
-}
+      let min = ej.tiempo_min;
+      let seg = ej.tiempo_seg;
+      if((min===undefined || min===null) && ej.tiempo){
+        const partes = String(ej.tiempo).split(':');
+        min = parseInt(partes[0],10) || 0;
+        seg = parseInt(partes[1],10) || 0;
+      }
+      min = min || 0;
+      seg = seg || 0;
+      return `${min}:${String(seg).padStart(2,'0')} min ${ej.distancia||0}${exId==='running'?' km':' m'}`;
+    }
     return cfg.map(f=>{
       const val = ej[f.key] || 0;
       const unidad = f.label.match(/\((.*?)\)/)?.[1] || '';
       return `${val}${unidad}`;
     }).join(' · ');
+  }
+  if(tipo === 'tiempo'){
+    const t = tiempoDe(ej);
+    const s = parseInt(ej.series)||0;
+    return (s ? `${s}× ` : '') + (t ? `${t} min` : '');
+  }
+  if(tipo === 'corporal'){
+    const extra = parseFloat(ej.peso) > 0 ? ` · +${ej.peso}kg` : '';
+    return `${ej.series||0}x${ej.reps||0}${extra}`;
   }
   return `${ej.peso||0}kg · ${ej.series||0}x${ej.reps||0}`;
 }
@@ -1398,36 +1771,49 @@ function getData(id){
   }
 
   const obs = document.getElementById(`o-${id}`)?.value || '';
-  const sets = exSets[id] || [{peso:'',series:'',reps:''}];
+  const sets = (exSets[id] && exSets[id].length) ? exSets[id] : [{}];
   const cardioCfg = CARDIO_FIELDS[id];
+  const tipo = tipoOf(id);
 
- return sets.map((st,i)=>{
-  if(cardioCfg){
-    let tiempoOut = '';
-    if(cardioCfg.some(f=>f.key==='tiempo_min')){
-      const min = st.tiempo_min || 0;
-      const seg = st.tiempo_seg || 0;
-      if(min || seg) tiempoOut = `${min}:${String(seg).padStart(2,'0')}`;
-    } else if(st.tiempo){
-      tiempoOut = st.tiempo;
+  return sets.map((st,i)=>{
+    if(cardioCfg){
+      let tiempoOut = '';
+      if(cardioCfg.some(f=>f.key==='tiempo_min')){
+        const min = st.tiempo_min || 0;
+        const seg = st.tiempo_seg || 0;
+        if(min || seg) tiempoOut = `${min}:${String(seg).padStart(2,'0')}`;
+      } else if(st.tiempo){
+        tiempoOut = st.tiempo;
+      }
+      return {
+        peso:'', series:'', reps:'',
+        tiempo_min: st.tiempo_min, tiempo_seg: st.tiempo_seg,
+        distancia: st.distancia, calorias: st.calorias,
+        tiempo: tiempoOut,
+        obs: i===0 ? obs : '',
+        realizado: 'Sí'
+      };
+    }
+    if(tipo === 'tiempo'){
+      const min = st.tiempo_min || 0, seg = st.tiempo_seg || 0;
+      return {
+        peso:'', series: st.series ?? '', reps:'',
+        tiempo_min: st.tiempo_min, tiempo_seg: st.tiempo_seg,
+        tiempo: (min||seg) ? `${min}:${String(seg).padStart(2,'0')}` : '',
+        distancia:'', calorias:'',
+        obs: i===0 ? obs : '',
+        realizado: 'Sí'
+      };
     }
     return {
-      peso:'', series:'', reps:'',
-      tiempo_min: st.tiempo_min, tiempo_seg: st.tiempo_seg,
-      distancia: st.distancia, calorias: st.calorias,
-      tiempo: tiempoOut,
+      peso: (tipo==='corporal' && !exLastre[id]) ? '' : st.peso, series: st.series, reps: st.reps,
+      tiempo:'', distancia:'', calorias:'',
       obs: i===0 ? obs : '',
       realizado: 'Sí'
     };
-  }
-  return {
-    peso: st.peso, series: st.series, reps: st.reps,
-    tiempo:'', distancia:'', calorias:'',
-    obs: i===0 ? obs : '',
-    realizado: 'Sí'
-  };
-});
-  }
+  });
+}
+
 function calcularVolumen(ejercicios){
   return ejercicios.reduce((total, ej) => {
     const exDef = EXERCISES.find(e => e.id === ej.id);
@@ -1532,6 +1918,11 @@ function submitSession(){
 
   queueAdd(session);
 
+  const idsUsados = sel.filter(e=>e.cat!=='Calentamiento' && e.cat!=='Estiramientos').map(e=>e.id);
+  recientes = [...idsUsados, ...recientes.filter(id=>!idsUsados.includes(id))].slice(0,15);
+  guardarPrefs();
+  restStop();
+
   mostrarConfirmacion({...session, ejercicios: ejerciciosAgrupados});
 
   const badgeEl = document.getElementById('sync-status');
@@ -1567,7 +1958,10 @@ function mostrarConfirmacion(s){
 }
 
 function nuevaSesion(){
-  selected.clear(); openEntry = null; exSets = {}; entryOrder = [];
+  selected.clear(); openEntry = null; exSets = {}; exLastre = {}; entryOrder = [];
+  filtro = 'todos'; busqueda = '';
+  const sb = document.getElementById('ex-search'); if (sb) sb.value = '';
+  renderPills();
   document.getElementById('obs-general').value = '';
   document.getElementById('paso-2').style.display = 'none';
   document.getElementById('paso-1').style.display = 'block';
@@ -2085,6 +2479,8 @@ function importarBackup(event){
 function showTabHistorial(){ showTab('historial'); }
 function showTabNueva(){ showTab('nueva'); }
 function showTabExportar(){ showTab('exportar'); }
+
+applyMode(currentMode());
 
 </script>
 </body>
