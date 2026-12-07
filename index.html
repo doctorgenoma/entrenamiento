@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
- <meta name="theme-color" content="#0d1b2a">
+ <meta name="theme-color" content="#0d1b2a" id="meta-theme">
 <meta name="description" content="Registro y seguimiento de entrenamientos en el gimnasio.">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -189,7 +189,8 @@
 .wod-volume-row-1{display:grid;grid-template-columns:1fr;gap:8px;align-items:end;margin-top:8px}
 
 /* ═════ NUEVO: modo, buscador, filtros, favoritos, barra fija, steppers, descanso ═════ */
-.topbar{display:flex;justify-content:flex-end;min-height:30px;margin-bottom:.25rem}
+.topbar{display:flex;justify-content:flex-end;gap:8px;min-height:30px;margin-bottom:.25rem}
+html[data-mode="8bit"] #scheme-toggle{display:none}
 .mode-toggle{font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid var(--border2);background:var(--surface);color:var(--text);cursor:pointer;font-family:var(--font);-webkit-tap-highlight-color:transparent;white-space:nowrap}
 .mode-toggle:active{transform:scale(.96)}
 .search-wrap{margin-bottom:8px}
@@ -326,6 +327,75 @@ html[data-mode="normal"] .chart-bar.active{background:linear-gradient(180deg,var
 html[data-mode="normal"] .wod-generator-card{box-shadow:0 8px 22px rgba(245,197,24,.10)}
 html[data-mode="normal"] .mode-toggle{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 
+/* ═════ Tarjeta de récord y resumen semanal (ambos modos) ═════ */
+.pr-card{background:var(--lime-lt);border:1.5px solid color-mix(in srgb,var(--lime) 45%,transparent);border-radius:var(--radius-lg);padding:12px 14px;margin-bottom:12px;text-align:left;animation:rise .4s ease both}
+.pr-card h4{font-family:var(--font-impact);font-size:15px;letter-spacing:.4px;text-transform:uppercase;color:var(--lime);margin-bottom:6px}
+.pr-line{font-size:13px;padding:3px 0;color:var(--text)}
+.pr-line span{color:var(--text2);font-size:11px}
+.week-card{padding:14px 14px 12px}
+.week-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.week-title{font-family:var(--font-impact);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--text2)}
+.week-delta{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.week-delta.up{background:var(--lime-lt);color:var(--lime)}
+.week-delta.down{background:var(--red-lt);color:var(--red)}
+.week-delta.flat{background:var(--bg3);color:var(--text2)}
+.week-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;font-weight:700;color:var(--text3)}
+.wd i{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}
+.wd.on i{background:var(--lime);border-color:var(--lime);color:#0d1b2a}
+.wd.today{color:var(--text)}
+.wd.today i{border-color:var(--yellow);border-width:2px}
+.week-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--border);padding-top:10px}
+.ws b{display:block;font-family:var(--font-impact);font-size:22px;color:var(--text);line-height:1.15}
+.ws b small{font-size:12px;color:var(--text3);font-family:var(--font)}
+.ws span{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em}
+
+/* ═════ TEMA CLARO (solo dentro del modo normal) ═════ */
+html[data-mode="normal"][data-scheme="light"]{
+  color-scheme:light;
+  --bg:#f3f5f9;--bg2:#ffffff;--bg3:#e9eef5;--surface:#ffffff;--surface2:#f1f4f9;
+  --text:#0f1f33;--text2:#4d6179;--text3:#8798ad;
+  --border:rgba(15,31,51,.08);--border2:rgba(15,31,51,.16);
+  --yellow:#a87800;--yellow-dk:#8a6200;--yellow-lt:rgba(200,150,0,.14);
+  --lime:#4a7f00;--lime-dk:#3a6300;--lime-lt:rgba(74,127,0,.12);
+  --red:#d92d3f;--red-lt:rgba(217,45,63,.10);--green:#15803d;--green-lt:rgba(21,128,61,.12);
+  --shadow:0 4px 24px rgba(15,31,51,.10);
+  --glass:rgba(255,255,255,.84);--elev:0 1px 2px rgba(15,31,51,.06),0 8px 22px rgba(15,31,51,.08)}
+html[data-mode="normal"][data-scheme="light"] body{background:radial-gradient(900px 420px at 50% -8%,rgba(255,200,40,.30),transparent 62%),radial-gradient(600px 380px at 105% 28%,rgba(96,165,250,.20),transparent 60%),var(--bg);background-attachment:fixed}
+html[data-mode="normal"][data-scheme="light"] [data-cat="Calentamiento"]{--cat:#c2570c}
+html[data-mode="normal"][data-scheme="light"] [data-cat="Multiarticular"]{--cat:#1d6fd8}
+html[data-mode="normal"][data-scheme="light"] [data-cat="Otros-básicos"]{--cat:#c0307a}
+html[data-mode="normal"][data-scheme="light"] [data-cat="Accesorio"]{--cat:#7c4fd6}
+html[data-mode="normal"][data-scheme="light"] [data-cat="Gimnásticos"]{--cat:#0f8a7c}
+html[data-mode="normal"][data-scheme="light"] [data-cat="Cardio"]{--cat:#d4304a}
+html[data-mode="normal"][data-scheme="light"] [data-cat="Estiramientos"]{--cat:#1f8a4c}
+html[data-mode="normal"][data-scheme="light"] .cat-block,html[data-mode="normal"][data-scheme="light"] .ex-entry,html[data-mode="normal"][data-scheme="light"] .card,html[data-mode="normal"][data-scheme="light"] .export-box,html[data-mode="normal"][data-scheme="light"] .history-card,html[data-mode="normal"][data-scheme="light"] .stat-card,html[data-mode="normal"][data-scheme="light"] .chart-wrap{background:var(--surface);border-color:rgba(15,31,51,.08)}
+html[data-mode="normal"][data-scheme="light"] .cat-header{background:linear-gradient(90deg,color-mix(in srgb,var(--cat) 16%,#fff),var(--bg3) 85%);border-bottom-color:rgba(15,31,51,.06)}
+html[data-mode="normal"][data-scheme="light"] .cat-header-count{background:rgba(200,150,0,.16)}
+html[data-mode="normal"][data-scheme="light"] .ex-chip.selected{background:color-mix(in srgb,var(--cat) 11%,#fff)}
+html[data-mode="normal"][data-scheme="light"] .ex-chip:active{background:rgba(15,31,51,.05)}
+html[data-mode="normal"][data-scheme="light"] .ex-chip.selected .chip-check:after{border-color:#fff}
+html[data-mode="normal"][data-scheme="light"] input,html[data-mode="normal"][data-scheme="light"] select,html[data-mode="normal"][data-scheme="light"] textarea{background:#fff;border-color:rgba(15,31,51,.16)}
+html[data-mode="normal"][data-scheme="light"] .set-card{background:var(--surface2);border-color:rgba(15,31,51,.08)}
+html[data-mode="normal"][data-scheme="light"] .ex-body{background:rgba(15,31,51,.03)}
+html[data-mode="normal"][data-scheme="light"] .stepper{background:#fff}
+html[data-mode="normal"][data-scheme="light"] .stepper button{background:var(--bg3)}
+html[data-mode="normal"][data-scheme="light"] .stepper button:active{background:#f0b400;color:#0d1b2a}
+html[data-mode="normal"][data-scheme="light"] .progress-wrap{background:rgba(15,31,51,.09)}
+html[data-mode="normal"][data-scheme="light"] .tabs{background:var(--bg3);border-color:rgba(15,31,51,.06)}
+html[data-mode="normal"][data-scheme="light"] .logo-bar h1{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--text)}
+html[data-mode="normal"][data-scheme="light"] .sticky-bar{border-color:rgba(15,31,51,.10);box-shadow:0 10px 30px rgba(15,31,51,.18)}
+html[data-mode="normal"][data-scheme="light"] .last-hint{background:rgba(59,130,246,.09);border-color:rgba(59,130,246,.24)}
+html[data-mode="normal"][data-scheme="light"] .fav-btn.on{color:#e0a800;filter:none}
+html[data-mode="normal"][data-scheme="light"] .btn-primary,html[data-mode="normal"][data-scheme="light"] .btn-green,html[data-mode="normal"][data-scheme="light"] .tab-btn.active,html[data-mode="normal"][data-scheme="light"] .pill.active{background:linear-gradient(135deg,#ffd447,#f0b400);color:#0d1b2a;border-color:#e0a800;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 8px 18px rgba(240,180,0,.30)}
+html[data-mode="normal"][data-scheme="light"] .avatar,html[data-mode="normal"][data-scheme="light"] .logo-icon,html[data-mode="normal"][data-scheme="light"] .success-icon{background:linear-gradient(135deg,#ffd447,#f0b400);color:#0d1b2a}
+html[data-mode="normal"][data-scheme="light"] .trainer-badge{background:#f0b400;color:#0d1b2a}
+html[data-mode="normal"][data-scheme="light"] .warmup-check-btn.done{color:#0d1b2a}
+html[data-mode="normal"][data-scheme="light"] .wd.on i{background:#4a7f00;border-color:#4a7f00;color:#fff}
+html[data-mode="normal"][data-scheme="light"] .progress-fill{background:linear-gradient(90deg,#f0b400,#7fbf00)}
+html[data-mode="normal"][data-scheme="light"] .chart-bar{background:linear-gradient(180deg,#60a5fa,rgba(59,130,246,.30))}
+html[data-mode="normal"][data-scheme="light"] .chart-bar.active{background:linear-gradient(180deg,#7fbf00,rgba(127,191,0,.35))}
+
 @media (prefers-reduced-motion:reduce){
   html[data-mode="normal"] *{animation:none!important;transition:none!important}
 }
@@ -336,6 +406,7 @@ html[data-mode="normal"] .mode-toggle{background:var(--glass);-webkit-backdrop-f
     (function(){
       try{
         var m = localStorage.getItem('theme_mode') || '8bit';
+        document.documentElement.setAttribute('data-scheme', localStorage.getItem('theme_scheme') || 'dark');
         document.documentElement.setAttribute('data-mode', m);
         if(m !== '8bit'){ var l = document.getElementById('theme-8bit'); if(l) l.disabled = true; }
       }catch(e){}
@@ -345,6 +416,7 @@ html[data-mode="normal"] .mode-toggle{background:var(--glass);-webkit-backdrop-f
 <body>
 <div class="app">
   <div class="topbar">
+    <button class="mode-toggle" id="scheme-toggle" onclick="toggleScheme()" aria-label="Cambiar entre tema oscuro y claro">🌙 Oscuro</button>
     <button class="mode-toggle" id="mode-toggle" onclick="toggleMode()" aria-label="Cambiar entre modo 8-bit y modo normal">🕹️ 8-bit</button>
   </div>
   <!-- LOGIN -->
@@ -468,6 +540,8 @@ html[data-mode="normal"] .mode-toggle{background:var(--glass);-webkit-backdrop-f
   <button class="btn btn-ghost btn-sm" onclick="logout()">Salir</button>
 </div>
 
+<div id="week-summary"></div>
+
 <button class="btn btn-whatsapp btn-sm" style="margin-bottom:4px" onclick="contactarEntrenadorWhatsApp()">💬 Contactar con tu entrenador</button>
 <span class="contact-email-link" onclick="contactarEntrenadorEmail()">o escribe un email</span>
 
@@ -560,6 +634,7 @@ html[data-mode="normal"] .mode-toggle{background:var(--glass);-webkit-backdrop-f
     <h1 style="font-size:22px;font-weight:600;letter-spacing:-.4px;margin-bottom:6px">Sesión guardada!</h1>
     <p id="confirm-sub" style="font-size:14px;color:var(--text2)"></p>
     <div id="sync-status" style="margin-top:8px"></div>
+    <div id="confirm-prs" style="margin-top:12px"></div>
     <div class="card">
       <div id="confirm-header" style="display:flex;align-items:center;gap:12px;margin-bottom:12px"></div>
       <div id="summary-rows"></div>
@@ -840,8 +915,21 @@ function applyMode(m){
   try { localStorage.setItem('theme_mode', m); } catch(e){}
   const b = document.getElementById('mode-toggle');
   if (b) b.textContent = (m === '8bit') ? '🕹️ 8-bit' : '✨ Normal';
+  applyScheme(currentScheme());
 }
 function toggleMode(){ applyMode(currentMode() === '8bit' ? 'normal' : '8bit'); }
+
+// tema claro / oscuro (solo se aplica dentro del modo normal)
+function currentScheme(){ return document.documentElement.getAttribute('data-scheme') || 'dark'; }
+function applyScheme(c){
+  document.documentElement.setAttribute('data-scheme', c);
+  try { localStorage.setItem('theme_scheme', c); } catch(e){}
+  const b = document.getElementById('scheme-toggle');
+  if (b) b.textContent = (c === 'light') ? '☀️ Claro' : '🌙 Oscuro';
+  const m = document.getElementById('meta-theme');
+  if (m) m.setAttribute('content', (c === 'light' && currentMode() === 'normal') ? '#f3f5f9' : '#0d1b2a');
+}
+function toggleScheme(){ applyScheme(currentScheme() === 'light' ? 'dark' : 'light'); }
 
 // ===================== GENERADOR DE WOD v2 =====================
 
@@ -1192,6 +1280,7 @@ let filtro = 'todos';
 let busqueda = '';
 let favs = new Set();
 let recientes = [];
+let historialCliente = null;   // sesiones del cliente, para "última vez", récords y resumen semanal
 
 const QUEUEKEY = 'entreno_sync_queue';
 
@@ -1373,6 +1462,7 @@ async function loginCliente() {
     selected.clear();
     filtro = 'todos'; busqueda = '';
     const sb = document.getElementById('ex-search'); if (sb) sb.value = '';
+    historialCliente = null; renderResumenSemanal(null);
     cargarPrefs();
     renderPills();
     renderChips();
@@ -1387,6 +1477,7 @@ async function loginCliente() {
 
 function logout() {
   restStop();
+  historialCliente = null; renderResumenSemanal(null);
   clientName = '';
   setAuthToken('');
   document.getElementById('client-name').value = '';
@@ -1712,7 +1803,7 @@ function checkDot(id){
 
 // ── "Última vez" de cada ejercicio (usa el historial que ya se carga al entrar) ──
 function ultimaVez(ex){
-  const ses = cacheGet('hist_' + clientName);
+  const ses = historialCliente || cacheGet('hist_' + clientName);
   if(!ses) return null;
   for(const s of ses){
     const rows = (s.ejercicios||[]).filter(r=>r.nombre===ex.nombre && (r.peso||r.series||r.reps||r.tiempo||r.distancia||r.calorias));
@@ -2019,6 +2110,7 @@ function submitSession(){
   recientes = [...idsUsados, ...recientes.filter(id=>!idsUsados.includes(id))].slice(0,15);
   guardarPrefs();
   restStop();
+  const previas = historialCliente;   // historial anterior a esta sesión
 
   mostrarConfirmacion({...session, ejercicios: ejerciciosAgrupados});
 
@@ -2026,13 +2118,70 @@ function submitSession(){
   if(badgeEl) badgeEl.innerHTML = '<span class="sync-badge pending"><span class="spinner"></span>Sincronizando...</span>';
   sincronizarSesion(session, badgeEl?.querySelector('.sync-badge'));
 
-  cacheDel(`hist_${clientName}`);
+  // la sesión nueva se añade al historial local para que el resumen y "última vez" estén al día
+  if (historialCliente) { historialCliente = [session, ...historialCliente]; cacheSet(`hist_${clientName}`, historialCliente); }
+  else cacheDel(`hist_${clientName}`);
   cacheDel('todos_clientes');
+
+  detectarPRs(session, previas);
+}
+
+function nuevosPRs(sesionNueva, previas){
+  if (!previas || !previas.length) return [];
+  const prev = calcularPRs(previas), act = calcularPRs([sesionNueva]);
+  const out = [];
+  Object.entries(act).forEach(([nombre, pr]) => {
+    const p = prev[nombre];
+    if (p && pr.rm > p.rm + 0.001) out.push({ nombre, ...pr, anterior: p.rm });
+  });
+  return out;
+}
+
+async function detectarPRs(session, previas){
+  try {
+    const base = previas || await getHistorial();
+    const lista = (base || []).filter(s => s.id !== session.id);
+    const prs = nuevosPRs(session, lista);
+    const box = document.getElementById('confirm-prs');
+    if (!box || !prs.length) return;
+    box.innerHTML = `<div class="pr-card"><h4>🏆 ¡${prs.length === 1 ? 'Nuevo récord' : 'Nuevos récords'}!</h4>${prs.map(p =>
+      `<div class="pr-line">${p.nombre}: <b>${p.peso}kg × ${p.reps}</b> <span>(1RM est. ${Math.round(p.rm)} kg, antes ${Math.round(p.anterior)} kg)</span></div>`).join('')}</div>`;
+    confetti();
+  } catch(e){ console.warn('detectarPRs', e); }
+}
+
+function confetti(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas');
+  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:300';
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+  document.body.appendChild(c);
+  const g = c.getContext('2d'); g.scale(dpr, dpr);
+  const cols = ['#f5c518','#c8ff00','#60a5fa','#f472b6','#2dd4bf','#fb923c'];
+  const P = Array.from({length:140}, () => ({
+    x: innerWidth/2 + (Math.random()-.5)*80, y: innerHeight*.38,
+    vx: (Math.random()-.5)*11, vy: -Math.random()*13 - 4,
+    w: 5 + Math.random()*6, h: 3 + Math.random()*5,
+    r: Math.random()*6.28, vr: (Math.random()-.5)*.4, c: cols[Math.random()*cols.length|0]
+  }));
+  const t0 = performance.now();
+  (function frame(t){
+    const el = t - t0;
+    g.clearRect(0, 0, innerWidth, innerHeight);
+    P.forEach(p => {
+      p.vy += .32; p.vx *= .995; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      g.save(); g.globalAlpha = Math.max(0, 1 - el/2600);
+      g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.w/2, -p.h/2, p.w, p.h); g.restore();
+    });
+    if (el < 2600) requestAnimationFrame(frame); else c.remove();
+  })(t0);
 }
 
 function mostrarConfirmacion(s){
+  const prBox = document.getElementById('confirm-prs'); if (prBox) prBox.innerHTML = '';
   const filled = s.ejercicios.filter(e=>e.peso||e.series||e.reps||e.obs||e.realizado||e.tiempo||e.distancia||e.calorias||e.sets);
-  document.getElementById('confirm-sub').textContent = `${formatFecha(s.fecha)} · ${s.cliente} · ${filled.length} ejercicios`;
+  document.getElementById('confirm-sub').textContent = `${formatFecha(s.fecha)} · ${s.cliente} · ${filled.length} ejercicio${filled.length===1?'':'s'}`;
   document.getElementById('confirm-header').innerHTML = `<div class="avatar">${initials(s.cliente)}</div><div><p style="font-weight:600;font-size:15px">${s.cliente}</p><p style="font-size:12px;color:var(--text2)">${formatFecha(s.fecha)}</p></div>`;
   const volumen = Number(s.volumenTotal || 0);
   const volumenRow = volumen > 0 ? `<div class="summary-row"><span class="sum-name">Volumen total</span><span class="sum-vals" style="color:var(--lime);font-weight:700;font-family:var(--font-impact);letter-spacing:.3px">${volumen.toLocaleString('es-ES')} kg</span></div>` : '';
@@ -2127,15 +2276,77 @@ function calcularRacha(sesiones){
 }
 function actualizarRacha(){
   const cached = cacheGet('hist_' + clientName);
-  if (cached) { updateRachaDisplay(cached); return; }
+  if (cached) { historialCliente = cached; updateRachaDisplay(cached); return; }
   sheetsGet(new URLSearchParams({ action: 'historial', cliente: clientName })).then(data => {
     if (data.ok) {
+      data.sesiones.forEach(s=>{ if(!s.volumenTotal) s.volumenTotal=calcularVolumen(s.ejercicios); });
       cacheSet('hist_' + clientName, data.sesiones);
+      historialCliente = data.sesiones;
       updateRachaDisplay(data.sesiones);
+      entryOrder.forEach(renderHint);
     }
   }).catch(() => {});
 }
+// Devuelve el historial en memoria o lo pide a Sheets si todavía no se ha cargado
+async function getHistorial(){
+  if (historialCliente) return historialCliente;
+  try {
+    const d = await sheetsGet({action:'historial', cliente:clientName});
+    if (d.ok) {
+      d.sesiones.forEach(s=>{ if(!s.volumenTotal) s.volumenTotal=calcularVolumen(s.ejercicios); });
+      historialCliente = d.sesiones;
+      cacheSet('hist_' + clientName, d.sesiones);
+      return d.sesiones;
+    }
+  } catch(e){}
+  return null;
+}
+
+// ── Resumen semanal ──
+function inicioSemana(d){
+  const x = new Date(d); x.setHours(0,0,0,0);
+  x.setDate(x.getDate() - ((x.getDay() + 6) % 7));   // lunes
+  return x;
+}
+function renderResumenSemanal(sesiones){
+  const box = document.getElementById('week-summary');
+  if (!box) return;
+  if (!sesiones) { box.innerHTML = ''; return; }
+  const ini = inicioSemana(new Date());
+  const fin = new Date(ini); fin.setDate(fin.getDate() + 7);
+  const ant = new Date(ini); ant.setDate(ant.getDate() - 7);
+  let ses = 0, vol = 0, volAnt = 0, ejs = 0;
+  const dias = new Set();
+  sesiones.forEach(s => {
+    const d = parseFechaSesion(s.fecha); if (!d) return;
+    const v = parseFloat(s.volumenTotal) || calcularVolumen(s.ejercicios || []);
+    if (d >= ini && d < fin) { ses++; vol += v; dias.add((d.getDay() + 6) % 7); ejs += agruparEjercicios(s.ejercicios || []).length; }
+    else if (d >= ant && d < ini) { volAnt += v; }
+  });
+  const hoy = (new Date().getDay() + 6) % 7;
+  const dots = ['L','M','X','J','V','S','D'].map((l,i) =>
+    `<div class="wd ${dias.has(i) ? 'on' : ''} ${i === hoy ? 'today' : ''}"><i>${dias.has(i) ? '✓' : ''}</i>${l}</div>`).join('');
+  let delta = '';
+  if (volAnt > 0 && vol > 0) {
+    const pct = Math.round((vol - volAnt) / volAnt * 100);
+    delta = pct > 0 ? `<span class="week-delta up">↑ ${pct}% vs semana pasada</span>`
+          : pct < 0 ? `<span class="week-delta down">↓ ${Math.abs(pct)}% vs semana pasada</span>`
+          : `<span class="week-delta flat">= que la semana pasada</span>`;
+  }
+  const volStr = vol >= 1000 ? (vol/1000).toLocaleString('es-ES',{maximumFractionDigits:1}) + ' t' : Math.round(vol).toLocaleString('es-ES') + ' kg';
+  box.innerHTML = `<div class="card week-card">
+    <div class="week-hdr"><span class="week-title">Tu semana</span>${delta}</div>
+    <div class="week-days">${dots}</div>
+    <div class="week-stats">
+      <div class="ws"><b>${ses}<small>/3</small></b><span>Sesiones</span></div>
+      <div class="ws"><b>${vol > 0 ? volStr : '—'}</b><span>Volumen</span></div>
+      <div class="ws"><b>${ejs}</b><span>Ejercicios</span></div>
+    </div>
+  </div>`;
+}
+
 function updateRachaDisplay(sesiones){
+  renderResumenSemanal(sesiones);
   const badge = document.getElementById('racha-badge');
   if(!badge) return;
   const {semanas, sesionesEstaSem} = calcularRacha(sesiones);
@@ -2155,6 +2366,7 @@ async function cargarHistorial(){
   const cont = document.getElementById('historial-container');
   const cached = cacheGet('hist_'+clientName);
   if(cached){
+    historialCliente = cached;
     renderHistorial(cached); updateRachaDisplay(cached);
     ultimasSesionesCliente = cached;
     return;
@@ -2167,6 +2379,7 @@ async function cargarHistorial(){
     if(data.ok){
       data.sesiones.forEach(s=>{ if(!s.volumenTotal) s.volumenTotal=calcularVolumen(s.ejercicios); });
       cacheSet('hist_'+clientName, data.sesiones);
+      historialCliente = data.sesiones;
       renderHistorial(data.sesiones);
       updateRachaDisplay(data.sesiones);
       ultimasSesionesCliente = data.sesiones;
@@ -2344,6 +2557,7 @@ async function confirmDelete(){
   cacheDel(`hist_${clientName}`);
   cacheDel('todos_clientes');
   try{
+    if(historialCliente) historialCliente = historialCliente.filter(s=>s.id!==id);
     const data = await sheetsGet({action:'borrar', id, cliente:clientName});
     if(!data.ok) console.warn('Borrado en Sheets falló', data.error);
   }catch(e){ console.warn('Error borrando', e); }
