@@ -232,6 +232,103 @@
 .link-btn{align-self:flex-start;background:none;border:none;color:var(--yellow);font-size:13px;font-weight:600;font-family:var(--font);cursor:pointer;padding:2px 0}
 .rest-pill{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--sab) + 92px);z-index:60;align-items:center;gap:10px;background:var(--bg);color:var(--text);border:1.5px solid var(--yellow);border-radius:999px;padding:8px 10px 8px 16px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 .rest-pill #rest-time{font-family:var(--font-impact);font-size:20px;color:var(--lime);min-width:48px;text-align:center}
+
+/* ═════ MODO NORMAL: acabado más cuidado (no afecta al 8-bit) ═════ */
+html[data-mode="normal"]{--cat:#f5c518;--glass:rgba(18,32,50,.78);--elev:0 1px 0 rgba(255,255,255,.05) inset,0 8px 22px rgba(0,0,0,.30)}
+html[data-mode="normal"] body{background:radial-gradient(900px 420px at 50% -8%,rgba(245,197,24,.13),transparent 62%),radial-gradient(600px 380px at 105% 28%,rgba(59,130,246,.12),transparent 60%),radial-gradient(500px 360px at -10% 70%,rgba(167,139,250,.08),transparent 60%),var(--bg);background-attachment:fixed}
+html[data-mode="normal"] .app{background:transparent;box-shadow:none}
+
+/* colores por categoría */
+html[data-mode="normal"] [data-cat="Calentamiento"]{--cat:#fb923c}
+html[data-mode="normal"] [data-cat="Multiarticular"]{--cat:#60a5fa}
+html[data-mode="normal"] [data-cat="Otros-básicos"]{--cat:#f472b6}
+html[data-mode="normal"] [data-cat="Accesorio"]{--cat:#a78bfa}
+html[data-mode="normal"] [data-cat="Gimnásticos"]{--cat:#2dd4bf}
+html[data-mode="normal"] [data-cat="Cardio"]{--cat:#fb7185}
+html[data-mode="normal"] [data-cat="Estiramientos"]{--cat:#4ade80}
+
+/* tarjetas con relieve */
+html[data-mode="normal"] .cat-block,html[data-mode="normal"] .ex-entry,html[data-mode="normal"] .card,html[data-mode="normal"] .export-box,html[data-mode="normal"] .history-card,html[data-mode="normal"] .stat-card,html[data-mode="normal"] .chart-wrap{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 60%),var(--surface);border-color:rgba(255,255,255,.07);box-shadow:var(--elev)}
+html[data-mode="normal"] .cat-block{animation:rise .38s ease both}
+html[data-mode="normal"] .cat-block:nth-child(2){animation-delay:.04s}
+html[data-mode="normal"] .cat-block:nth-child(3){animation-delay:.08s}
+html[data-mode="normal"] .cat-block:nth-child(4){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* cabecera de categoría con color e icono */
+html[data-mode="normal"] .cat-header{background:linear-gradient(90deg,color-mix(in srgb,var(--cat) 24%,var(--bg3)),var(--bg3) 75%);border-bottom-color:rgba(255,255,255,.06);padding:10px 14px}
+html[data-mode="normal"] .cat-header-title{color:var(--cat);font-family:var(--font-impact);font-size:13px;letter-spacing:.12em}
+html[data-mode="normal"] .cat-block[data-cat="Calentamiento"] .cat-header-title:before{content:"🔥 "}
+html[data-mode="normal"] .cat-block[data-cat="Multiarticular"] .cat-header-title:before{content:"🏋️ "}
+html[data-mode="normal"] .cat-block[data-cat="Otros-básicos"] .cat-header-title:before{content:"⚡ "}
+html[data-mode="normal"] .cat-block[data-cat="Accesorio"] .cat-header-title:before{content:"💪 "}
+html[data-mode="normal"] .cat-block[data-cat="Gimnásticos"] .cat-header-title:before{content:"🤸 "}
+html[data-mode="normal"] .cat-block[data-cat="Cardio"] .cat-header-title:before{content:"🏃 "}
+html[data-mode="normal"] .cat-header-count{background:rgba(245,197,24,.14);padding:2px 9px;border-radius:999px}
+html[data-mode="normal"] .section-label{color:var(--cat);font-family:var(--font-impact);font-size:13px;letter-spacing:.12em;display:flex;align-items:center;gap:8px}
+html[data-mode="normal"] .section-label:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--cat) 45%,transparent),transparent)}
+
+/* ejercicios: más cómodos y con estado claro */
+html[data-mode="normal"] .ex-chip{padding:14px 14px;color:var(--text);font-weight:500;transition:background .15s,box-shadow .15s}
+html[data-mode="normal"] .ex-chip:active{background:rgba(255,255,255,.05)}
+html[data-mode="normal"] .ex-chip.selected{background:color-mix(in srgb,var(--cat) 15%,transparent);color:var(--text);box-shadow:inset 3px 0 0 var(--cat)}
+html[data-mode="normal"] .ex-chip.selected .chip-check{background:var(--cat);border-color:var(--cat);animation:pop .28s ease}
+html[data-mode="normal"] .ex-chip.selected .type-tag{background:color-mix(in srgb,var(--cat) 22%,transparent);color:var(--cat)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+html[data-mode="normal"] .chip-check{width:22px;height:22px}
+html[data-mode="normal"] .type-tag{padding:2px 8px}
+html[data-mode="normal"] .fav-btn.on{filter:drop-shadow(0 0 6px rgba(245,197,24,.55))}
+
+/* pestañas tipo selector + progreso */
+html[data-mode="normal"] .tabs{background:var(--bg2);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:4px;gap:4px}
+html[data-mode="normal"] .tab-btn{border:none;margin:0;border-radius:10px;padding:10px 6px}
+html[data-mode="normal"] .tab-btn.active{background:linear-gradient(135deg,var(--yellow),var(--yellow-dk));color:var(--bg);font-weight:700;box-shadow:0 3px 10px rgba(245,197,24,.28)}
+html[data-mode="normal"] .progress-wrap{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+html[data-mode="normal"] .progress-fill{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--yellow),var(--lime));box-shadow:none}
+html[data-mode="normal"] .step-dot{width:10px;height:10px}
+
+/* botones y entradas */
+html[data-mode="normal"] .btn{border-radius:14px;padding:14px 18px}
+html[data-mode="normal"] .btn-sm{padding:9px 15px;border-radius:12px}
+html[data-mode="normal"] .btn-primary,html[data-mode="normal"] .btn-green{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 8px 20px rgba(245,197,24,.28)}
+html[data-mode="normal"] .btn-whatsapp{box-shadow:0 6px 16px rgba(37,211,102,.22)}
+html[data-mode="normal"] input,html[data-mode="normal"] select,html[data-mode="normal"] textarea{border-radius:14px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.10)}
+html[data-mode="normal"] .pill{padding:8px 14px}
+html[data-mode="normal"] .pill.active{box-shadow:0 4px 12px rgba(245,197,24,.3)}
+
+/* cabecera de usuario y login */
+html[data-mode="normal"] .avatar{box-shadow:0 0 0 3px rgba(245,197,24,.22),0 6px 16px rgba(245,197,24,.28)}
+html[data-mode="normal"] .logo-icon{width:84px;height:84px;box-shadow:0 0 0 8px rgba(245,197,24,.10),0 10px 34px rgba(245,197,24,.40)}
+html[data-mode="normal"] .logo-bar h1{background:linear-gradient(180deg,#fff,#c9d6e4);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* registro de datos */
+html[data-mode="normal"] .ex-entry{border-left:3px solid var(--cat)}
+html[data-mode="normal"] .ex-entry:has(.status-dot.ok){border-color:rgba(200,255,0,.30);border-left-color:var(--lime)}
+html[data-mode="normal"] .status-dot{width:10px;height:10px;background:transparent;border:1.5px solid var(--text3)}
+html[data-mode="normal"] .status-dot.ok{border-color:var(--lime)}
+html[data-mode="normal"] .status-dot.ok{box-shadow:0 0 0 4px rgba(200,255,0,.16)}
+html[data-mode="normal"] .ex-body{background:rgba(0,0,0,.14)}
+html[data-mode="normal"] .set-card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);box-shadow:none}
+html[data-mode="normal"] .stepper{border-radius:12px;background:rgba(0,0,0,.20)}
+html[data-mode="normal"] .stepper input{padding:13px 2px}
+html[data-mode="normal"] .last-hint{background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.22)}
+
+/* barra fija translúcida */
+html[data-mode="normal"] .sticky-bar{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-color:rgba(255,255,255,.10);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+html[data-mode="normal"] .rest-pill{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+
+/* confirmación y números */
+html[data-mode="normal"] .success-icon{animation:ring 1.6s ease-out 1}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(245,197,24,.55)}100%{box-shadow:0 0 0 34px rgba(245,197,24,0)}}
+html[data-mode="normal"] .stat-card .stat-val{font-size:28px}
+html[data-mode="normal"] .chart-bar{background:linear-gradient(180deg,#60a5fa,rgba(59,130,246,.35));border-radius:6px 6px 0 0}
+html[data-mode="normal"] .chart-bar.active{background:linear-gradient(180deg,var(--lime),rgba(200,255,0,.35))}
+html[data-mode="normal"] .wod-generator-card{box-shadow:0 8px 22px rgba(245,197,24,.10)}
+html[data-mode="normal"] .mode-toggle{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+@media (prefers-reduced-motion:reduce){
+  html[data-mode="normal"] *{animation:none!important;transition:none!important}
+}
   </style>
   <link rel="stylesheet" href="8bit-theme.css" id="theme-8bit">
   <script>
@@ -1353,7 +1450,7 @@ function renderChips(){
     [...new Set(lista.map(e=>e.cat))].forEach(cat=>{
       const exs = lista.filter(e=>e.cat===cat);
       const n = exs.filter(e=>selected.has(e.id)).length;
-      html += `<div class="cat-block"><div class="cat-header"><span class="cat-header-title">${cat}</span><span class="cat-header-count">${n} seleccionad${n===1?'o':'os'}</span></div><div class="chips-wrap">${exs.map(chipHTML).join('')}</div></div>`;
+      html += `<div class="cat-block" data-cat="${cat}"><div class="cat-header"><span class="cat-header-title">${cat}</span><span class="cat-header-count">${n} seleccionad${n===1?'o':'os'}</span></div><div class="chips-wrap">${exs.map(chipHTML).join('')}</div></div>`;
     });
   }
   cont.innerHTML = html;
@@ -1534,11 +1631,11 @@ function renderEntries(){
   entryOrder = sel.filter(e=>e.cat!=='Calentamiento' && e.cat!=='Estiramientos').map(e=>e.id);
   let html = '';
   cats.forEach(cat=>{
-    html += `<div class="section-label">${cat}</div>`;
+    html += `<div class="section-label" data-cat="${cat}">${cat}</div>`;
     sel.filter(e=>e.cat===cat).forEach(ex=>{
       if(cat==='Calentamiento'){
         const isDone = warmupDone[ex.id] !== false;
-        html += `<div class="ex-entry ex-warmup" id="entry-wrap-${ex.id}">
+        html += `<div class="ex-entry ex-warmup" data-cat="${cat}" id="entry-wrap-${ex.id}">
           <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px">
             <div class="ex-left"><div class="status-dot ${isDone?'ok':''}" id="dot-${ex.id}"></div><span class="ex-name">${ex.nombre}</span></div>
             <button class="warmup-check-btn ${isDone?'done':''}" id="wbtn-${ex.id}" onclick="toggleWarmup('${ex.id}')" aria-label="Marcar como hecho">${isDone?'Hecho':'Marcar'}</button>
@@ -1552,7 +1649,7 @@ function renderEntries(){
         const tag = TIPO_TAG[tipo] ? `<span class="type-tag">${TIPO_TAG[tipo]}</span>` : '';
         const lastreBtn = tipo==='corporal'
           ? `<button class="link-btn" id="lastre-${ex.id}" onclick="toggleLastre('${ex.id}')">${exLastre[ex.id] ? '− Quitar peso extra' : '＋ Añadir peso extra (lastre)'}</button>` : '';
-        html += `<div class="ex-entry" id="entry-wrap-${ex.id}">
+        html += `<div class="ex-entry" data-cat="${cat}" id="entry-wrap-${ex.id}">
           <div class="ex-entry-hdr" onclick="toggleEntry('${ex.id}')">
             <div class="ex-left"><div class="status-dot" id="dot-${ex.id}"></div><span class="ex-name">${ex.nombre} ${tag}</span></div>
             <span class="chevron" id="chev-${ex.id}">›</span>
@@ -2150,7 +2247,7 @@ function renderHistorial(sesiones, containerId='historial-container', readOnly=f
         <div class="history-card-hdr" onclick="toggleHCard('hc-${i}')">
           <div class="history-card-hdr-left">
             <p style="font-weight:500;font-size:14px">${formatFecha(s.fecha)}</p>
-            <p style="font-size:12px;color:var(--text2)">${agrupados.length} ejercicios${volSesion>0 ? ` · <span style="color:var(--yellow);font-weight:600">${volSesion.toLocaleString('es-ES')} kg</span>` : ''}</p>
+            <p style="font-size:12px;color:var(--text2)">${agrupados.length} ejercicio${agrupados.length===1?'':'s'}${volSesion>0 ? ` · <span style="color:var(--yellow);font-weight:600">${volSesion.toLocaleString('es-ES')} kg</span>` : ''}</p>
           </div>
           <span class="chevron" id="chev-hc-${i}">›</span>
         </div>
