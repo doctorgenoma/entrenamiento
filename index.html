@@ -247,6 +247,13 @@ html[data-mode="normal"] [data-cat="Accesorio"]{--cat:#a78bfa}
 html[data-mode="normal"] [data-cat="Gimnásticos"]{--cat:#2dd4bf}
 html[data-mode="normal"] [data-cat="Cardio"]{--cat:#fb7185}
 html[data-mode="normal"] [data-cat="Estiramientos"]{--cat:#4ade80}
+html[data-mode="normal"] [data-cat="Pierna"]{--cat:#60a5fa}
+html[data-mode="normal"] [data-cat="Empuje"]{--cat:#818cf8}
+html[data-mode="normal"] [data-cat="Tirón"]{--cat:#38bdf8}
+html[data-mode="normal"] [data-cat="Halterofilia"]{--cat:#e879f9}
+html[data-mode="normal"] [data-cat="Core"]{--cat:#fbbf24}
+html[data-mode="normal"] [data-cat="Cargas"]{--cat:#d6a35c}
+html[data-mode="normal"] [data-cat="Deportes y clases"]{--cat:#34d399}
 
 /* tarjetas con relieve */
 html[data-mode="normal"] .cat-block,html[data-mode="normal"] .ex-entry,html[data-mode="normal"] .card,html[data-mode="normal"] .export-box,html[data-mode="normal"] .history-card,html[data-mode="normal"] .stat-card,html[data-mode="normal"] .chart-wrap{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 60%),var(--surface);border-color:rgba(255,255,255,.07);box-shadow:var(--elev)}
@@ -265,6 +272,14 @@ html[data-mode="normal"] .cat-block[data-cat="Otros-básicos"] .cat-header-title
 html[data-mode="normal"] .cat-block[data-cat="Accesorio"] .cat-header-title:before{content:"💪 "}
 html[data-mode="normal"] .cat-block[data-cat="Gimnásticos"] .cat-header-title:before{content:"🤸 "}
 html[data-mode="normal"] .cat-block[data-cat="Cardio"] .cat-header-title:before{content:"🏃 "}
+html[data-mode="normal"] .cat-block[data-cat="Pierna"] .cat-header-title:before{content:"🦵 "}
+html[data-mode="normal"] .cat-block[data-cat="Empuje"] .cat-header-title:before{content:"💪 "}
+html[data-mode="normal"] .cat-block[data-cat="Tirón"] .cat-header-title:before{content:"🧗 "}
+html[data-mode="normal"] .cat-block[data-cat="Halterofilia"] .cat-header-title:before{content:"🏋️ "}
+html[data-mode="normal"] .cat-block[data-cat="Core"] .cat-header-title:before{content:"🎯 "}
+html[data-mode="normal"] .cat-block[data-cat="Cargas"] .cat-header-title:before{content:"🎒 "}
+html[data-mode="normal"] .cat-block[data-cat="Deportes y clases"] .cat-header-title:before{content:"⚽ "}
+html[data-mode="normal"] .cat-block[data-cat="Estiramientos"] .cat-header-title:before{content:"🧘 "}
 html[data-mode="normal"] .cat-header-count{background:rgba(245,197,24,.14);padding:2px 9px;border-radius:999px}
 html[data-mode="normal"] .section-label{color:var(--cat);font-family:var(--font-impact);font-size:13px;letter-spacing:.12em;display:flex;align-items:center;gap:8px}
 html[data-mode="normal"] .section-label:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--cat) 45%,transparent),transparent)}
@@ -369,6 +384,13 @@ html[data-mode="normal"][data-scheme="light"] [data-cat="Accesorio"]{--cat:#7c4f
 html[data-mode="normal"][data-scheme="light"] [data-cat="Gimnásticos"]{--cat:#0f8a7c}
 html[data-mode="normal"][data-scheme="light"] [data-cat="Cardio"]{--cat:#d4304a}
 html[data-mode="normal"][data-scheme="light"] [data-cat="Estiramientos"]{--cat:#1f8a4c}
+html[data-mode="normal"][data-scheme="light"] [data-cat="Pierna"]{--cat:#1d6fd8}
+html[data-mode="normal"][data-scheme="light"] [data-cat="Empuje"]{--cat:#4f46e5}
+html[data-mode="normal"][data-scheme="light"] [data-cat="Tirón"]{--cat:#0369a1}
+html[data-mode="normal"][data-scheme="light"] [data-cat="Halterofilia"]{--cat:#a21caf}
+html[data-mode="normal"][data-scheme="light"] [data-cat="Core"]{--cat:#b45309}
+html[data-mode="normal"][data-scheme="light"] [data-cat="Cargas"]{--cat:#8a6d3b}
+html[data-mode="normal"][data-scheme="light"] [data-cat="Deportes y clases"]{--cat:#047857}
 html[data-mode="normal"][data-scheme="light"] .cat-block,html[data-mode="normal"][data-scheme="light"] .ex-entry,html[data-mode="normal"][data-scheme="light"] .card,html[data-mode="normal"][data-scheme="light"] .export-box,html[data-mode="normal"][data-scheme="light"] .history-card,html[data-mode="normal"][data-scheme="light"] .stat-card,html[data-mode="normal"][data-scheme="light"] .chart-wrap{background:var(--surface);border-color:rgba(15,31,51,.08)}
 html[data-mode="normal"][data-scheme="light"] .cat-header{background:linear-gradient(90deg,color-mix(in srgb,var(--cat) 16%,#fff),var(--bg3) 85%);border-bottom-color:rgba(15,31,51,.06)}
 html[data-mode="normal"][data-scheme="light"] .cat-header-count{background:rgba(200,150,0,.16)}
@@ -679,10 +701,15 @@ html[data-mode="normal"][data-scheme="light"] .chart-bar.active{background:linea
     <div style="margin-bottom:12px">
       <div class="field-label">Filtrar por tipo de ejercicio</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
-        <label><input type="checkbox" class="wod-cat" value="Multiarticular" checked onchange="renderWodExercisePicker()"> Multiarticular</label>
+        <label><input type="checkbox" class="wod-cat" value="Pierna" checked onchange="renderWodExercisePicker()"> Pierna</label>
+        <label><input type="checkbox" class="wod-cat" value="Empuje" checked onchange="renderWodExercisePicker()"> Empuje</label>
+        <label><input type="checkbox" class="wod-cat" value="Tirón" checked onchange="renderWodExercisePicker()"> Tirón</label>
+        <label><input type="checkbox" class="wod-cat" value="Halterofilia" checked onchange="renderWodExercisePicker()"> Halterofilia</label>
+        <label><input type="checkbox" class="wod-cat" value="Core" onchange="renderWodExercisePicker()"> Core</label>
         <label><input type="checkbox" class="wod-cat" value="Otros-básicos" checked onchange="renderWodExercisePicker()"> Otros básicos</label>
         <label><input type="checkbox" class="wod-cat" value="Gimnásticos" checked onchange="renderWodExercisePicker()"> Gimnásticos</label>
         <label><input type="checkbox" class="wod-cat" value="Accesorio" onchange="renderWodExercisePicker()"> Accesorio</label>
+        <label><input type="checkbox" class="wod-cat" value="Cargas" onchange="renderWodExercisePicker()"> Cargas</label>
         <label><input type="checkbox" class="wod-cat" value="Cardio" checked onchange="renderWodExercisePicker()"> Cardio</label>
       </div>
     </div>
@@ -777,86 +804,195 @@ function setAuthToken(t) {
   if (t) localStorage.setItem(AUTH_TOKEN_KEY, t);
   else localStorage.removeItem(AUTH_TOKEN_KEY);
 }
+/* Grupos, en el orden en que se muestran. Dentro de cada grupo los ejercicios van por orden alfabético. */
+const CAT_ORDER = ["Calentamiento", "Pierna", "Empuje", "Tirón", "Halterofilia", "Core", "Otros-básicos", "Gimnásticos", "Accesorio", "Cargas", "Cardio", "Deportes y clases", "Estiramientos"];
 const EXERCISES = [
-  {id:'mov-hombros',nombre:'Movilidad hombros',cat:'Calentamiento'},
-  {id:'escap-barra',nombre:'Escápulas en barra',cat:'Calentamiento'},
-  {id:'kipping-barra',nombre:'Kipping en barra',cat:'Calentamiento'},
-  {id:'worm-walk',nombre:'Andar como gusano',cat:'Calentamiento'},
-  {id:'mov-legs',nombre:'Movilidad piernas',cat:'Calentamiento'},
-  {id:'baby-burpees',nombre:'Baby burpees',cat:'Calentamiento'},
-  {id:'box-ups',nombre:'Subida al cajón',cat:'Calentamiento'},
-
-  {id:'squat-clean',nombre:'Squat clean',cat:'Multiarticular'},
-  {id:'power-clean',nombre:'Power clean',cat:'Multiarticular'},
-  {id:'jerk',nombre:'Jerk',cat:'Multiarticular'},
-  {id:'split-jerk',nombre:'Split Jerk',cat:'Multiarticular'},
-  {id:'squat-snatch',nombre:'Squat Snatch',cat:'Multiarticular'},
-  {id:'power-snatch',nombre:'Power Snatch',cat:'Multiarticular'},
-  {id:'dumb-snatch',nombre:'Snatch con manc-Kb',cat:'Multiarticular'},
-  {id:'peso-muerto',nombre:'Peso muerto',cat:'Multiarticular'},
-  {id:'sent-bulg',nombre:'Sentadillas búlgaras',cat:'Multiarticular'},
-  {id:'sent-norm',nombre:'Sentadillas normales',cat:'Multiarticular'},
-  {id:'zancadas',nombre:'Zancadas',cat:'Multiarticular'},
-  {id:'trineo',nombre:'Empujar trineo',cat:'Multiarticular'},
-  {id:'press-h-manc',nombre:'Press hombro mancuernas',cat:'Multiarticular'},
-  {id:'press-h-bar',nombre:'Press hombro barra',cat:'Multiarticular'},
-  {id:'press-h-maq',nombre:'Press hombro máquina',cat:'Multiarticular'},
-  {id:'press-h-acc',nombre:'Press hombro accesorios',cat:'Multiarticular'},
-  {id:'thrusters',nombre:'Thrusters',cat:'Multiarticular'},
-  {id:'jalones',nombre:'Jalones en polea',cat:'Multiarticular'},
-  {id:'remo-polea',nombre:'Remo en polea',cat:'Multiarticular'},
-  {id:'remo-maq',nombre:'Remo en máquina',cat:'Multiarticular'},
-  {id:'remo-manc',nombre:'Remo con manc-KB',cat:'Multiarticular'},
-  {id:'dominadas',nombre:'Dominadas',cat:'Multiarticular'},
-  {id:'dom-butterfly',nombre:'Dominadas butterfly',cat:'Multiarticular'},
-  {id:'rings-pullup',nombre:'Dominadas en anillas',cat:'Multiarticular'},
-  {id:'press-banca',nombre:'Press de banca',cat:'Multiarticular'},
-  {id:'press-banca-maq',nombre:'Press banca máquina',cat:'Multiarticular'},
-  {id:'rings-press',nombre:'Ring dips',cat:'Multiarticular'},
-  {id:'push-ups',nombre:'Flexiones',cat:'Multiarticular'},
-  {id:'rings-PU',nombre:'Flexiones en anillas',cat:'Multiarticular'},
-  {id:'rings-PU-arc',nombre:'Flexiones arquero',cat:'Multiarticular'},
-
-  {id:'burpees',nombre:'Burpees',cat:'Otros-básicos'},
-  {id:'burpees-otbox',nombre:'Burpees pasando cajón',cat:'Otros-básicos'},
-  {id:'burpees-otbar',nombre:'Burpees pasando barra',cat:'Otros-básicos'},
-  {id:'burpees-pullup',nombre:'Burpees con dominada',cat:'Otros-básicos'},
-  {id:'box-jumps',nombre:'Saltos al cajón',cat:'Otros-básicos'},
-  {id:'box-jumps-over',nombre:'Saltos pasando cajón',cat:'Otros-básicos'},
-  {id:'dumbells-otb',nombre:'Pase de cajón con manc',cat:'Otros-básicos'},
-  {id:'ket-swings',nombre:'Kettelbell swings',cat:'Otros-básicos'},
-  {id:'ket-snatch',nombre:'Kettelbell snatch',cat:'Otros-básicos'},
-  {id:'ket-squat',nombre:'Kettelbell squats',cat:'Otros-básicos'},
-  
-  {id:'curl-biceps',nombre:'Curl de bíceps',cat:'Accesorio'},
-  {id:'triceps',nombre:'Tríceps',cat:'Accesorio'},
-  {id:'escap-polea',nombre:'Escápulas en polea',cat:'Accesorio'},
-  {id:'aductores',nombre:'Aductores',cat:'Accesorio'},
-  {id:'abductores',nombre:'Abductores',cat:'Accesorio'},
-  {id:'hip-thrusts',nombre:'Hip thrusts pelvis',cat:'Accesorio'},
-  {id:'elev-h-manc',nombre:'Elevaciones laterales manc',cat:'Accesorio'},
-  {id:'elevf-h-manc',nombre:'Elevaciones frontales manc',cat:'Accesorio'},
-  {id:'hollow-rock',nombre:'Hollow rock',cat:'Accesorio'},
-
-  {id:'rope-climb',nombre:'Subidas a la cuerda',cat:'Gimnásticos'},
-  {id:'pino-pared',nombre:'Pino en pared',cat:'Gimnásticos'},
-  {id:'wall-walk',nombre:'Subidas a pared',cat:'Gimnásticos'},
-  {id:'hspu',nombre:'Handstand push ups',cat:'Gimnásticos'},
-  {id:'toes-to-bar',nombre:'Toes to bar',cat:'Gimnásticos'},
-  {id:'planks',nombre:'Planchas',cat:'Gimnásticos'},
-  {id:'comba',nombre:'Saltos a la comba',cat:'Gimnásticos'},
-  {id:'muscle-ups',nombre:'Muscle ups',cat:'Gimnásticos'},
-  {id:'ring-muscle-ups',nombre:'Muscle ups en anillas',cat:'Gimnásticos'},
-  {id:'bear-walks',nombre:'Caminar de oso',cat:'Gimnásticos'},
-
-  {id:'bike',nombre:'Bicicleta',cat:'Cardio'},
-  {id:'row',nombre:'Remo',cat:'Cardio'},
-  {id:'skierg',nombre:'Ski',cat:'Cardio'},
-  {id:'swim',nombre:'Natación',cat:'Cardio'},
-  {id:'running',nombre:'Running',cat:'Cardio'},
-
-  {id:'stretching',nombre:'Estiramientos/Movilidad generales',cat:'Estiramientos'}
+  {id:"activ-gluteo",nombre:"Activación de glúteo",cat:"Calentamiento"},
+  {id:"worm-walk",nombre:"Andar como gusano",cat:"Calentamiento"},
+  {id:"baby-burpees",nombre:"Baby burpees",cat:"Calentamiento"},
+  {id:"circ-brazos",nombre:"Círculos de brazos",cat:"Calentamiento"},
+  {id:"escap-barra",nombre:"Escápulas en barra",cat:"Calentamiento"},
+  {id:"foam-roller",nombre:"Foam roller",cat:"Calentamiento"},
+  {id:"gato-camello",nombre:"Gato-camello",cat:"Calentamiento"},
+  {id:"kipping-barra",nombre:"Kipping en barra",cat:"Calentamiento"},
+  {id:"mov-hombros",nombre:"Movilidad hombros",cat:"Calentamiento"},
+  {id:"mov-legs",nombre:"Movilidad piernas",cat:"Calentamiento"},
+  {id:"pull-apart",nombre:"Pull-apart con banda",cat:"Calentamiento"},
+  {id:"rot-cadera",nombre:"Rotaciones de cadera",cat:"Calentamiento"},
+  {id:"skipping",nombre:"Skipping",cat:"Calentamiento"},
+  {id:"box-ups",nombre:"Subida al cajón",cat:"Calentamiento"},
+  {id:"wgs",nombre:"World’s greatest stretch",cat:"Calentamiento"},
+  {id:"zanc-rot",nombre:"Zancadas con rotación",cat:"Calentamiento"},
+  {id:"air-squats",nombre:"Air squats",cat:"Pierna"},
+  {id:"back-squat",nombre:"Back squat",cat:"Pierna"},
+  {id:"front-squat",nombre:"Front squat",cat:"Pierna"},
+  {id:"good-morning",nombre:"Good morning",cat:"Pierna"},
+  {id:"hack-squat",nombre:"Hack squat",cat:"Pierna"},
+  {id:"peso-muerto",nombre:"Peso muerto",cat:"Pierna"},
+  {id:"pm-rumano",nombre:"Peso muerto rumano",cat:"Pierna"},
+  {id:"pm-sumo",nombre:"Peso muerto sumo",cat:"Pierna"},
+  {id:"pistol-squats",nombre:"Pistol squats",cat:"Pierna"},
+  {id:"prensa-piernas",nombre:"Prensa de piernas",cat:"Pierna"},
+  {id:"goblet-squat",nombre:"Sentadilla goblet",cat:"Pierna"},
+  {id:"sent-bulg",nombre:"Sentadillas búlgaras",cat:"Pierna"},
+  {id:"sent-norm",nombre:"Sentadillas normales",cat:"Pierna"},
+  {id:"squat-jumps",nombre:"Squat jumps",cat:"Pierna"},
+  {id:"step-ups",nombre:"Step-ups con peso",cat:"Pierna"},
+  {id:"wall-sit",nombre:"Wall sit",cat:"Pierna"},
+  {id:"zancadas",nombre:"Zancadas",cat:"Pierna"},
+  {id:"zanc-caminando",nombre:"Zancadas caminando con peso",cat:"Pierna"},
+  {id:"dips-paralelas",nombre:"Dips en paralelas",cat:"Empuje"},
+  {id:"push-ups",nombre:"Flexiones",cat:"Empuje"},
+  {id:"rings-PU-arc",nombre:"Flexiones arquero",cat:"Empuje"},
+  {id:"flex-palmada",nombre:"Flexiones con palmada",cat:"Empuje"},
+  {id:"flex-diamante",nombre:"Flexiones diamante",cat:"Empuje"},
+  {id:"rings-PU",nombre:"Flexiones en anillas",cat:"Empuje"},
+  {id:"pike-push-ups",nombre:"Pike push-ups",cat:"Empuje"},
+  {id:"press-banca-maq",nombre:"Press banca máquina",cat:"Empuje"},
+  {id:"press-banca",nombre:"Press de banca",cat:"Empuje"},
+  {id:"press-banca-manc",nombre:"Press de banca con mancuernas",cat:"Empuje"},
+  {id:"press-banca-inc",nombre:"Press de banca inclinado",cat:"Empuje"},
+  {id:"press-declinado",nombre:"Press declinado",cat:"Empuje"},
+  {id:"press-h-acc",nombre:"Press hombro accesorios",cat:"Empuje"},
+  {id:"press-h-bar",nombre:"Press hombro barra",cat:"Empuje"},
+  {id:"press-h-manc",nombre:"Press hombro mancuernas",cat:"Empuje"},
+  {id:"press-h-maq",nombre:"Press hombro máquina",cat:"Empuje"},
+  {id:"rings-press",nombre:"Ring dips",cat:"Empuje"},
+  {id:"chest-to-bar",nombre:"Chest-to-bar",cat:"Tirón"},
+  {id:"dominadas",nombre:"Dominadas",cat:"Tirón"},
+  {id:"dom-butterfly",nombre:"Dominadas butterfly",cat:"Tirón"},
+  {id:"rings-pullup",nombre:"Dominadas en anillas",cat:"Tirón"},
+  {id:"chin-ups",nombre:"Dominadas supinas (chin-ups)",cat:"Tirón"},
+  {id:"jalones",nombre:"Jalones en polea",cat:"Tirón"},
+  {id:"remo-pendlay",nombre:"Remo con barra (Pendlay)",cat:"Tirón"},
+  {id:"remo-manc",nombre:"Remo con manc-KB",cat:"Tirón"},
+  {id:"remo-maq",nombre:"Remo en máquina",cat:"Tirón"},
+  {id:"remo-polea",nombre:"Remo en polea",cat:"Tirón"},
+  {id:"remo-t",nombre:"Remo en T",cat:"Tirón"},
+  {id:"ring-rows",nombre:"Ring rows",cat:"Tirón"},
+  {id:"clean-jerk",nombre:"Clean & jerk",cat:"Halterofilia"},
+  {id:"cluster",nombre:"Cluster",cat:"Halterofilia"},
+  {id:"devil-press",nombre:"Devil press",cat:"Halterofilia"},
+  {id:"hang-clean",nombre:"Hang clean",cat:"Halterofilia"},
+  {id:"hang-snatch",nombre:"Hang snatch",cat:"Halterofilia"},
+  {id:"jerk",nombre:"Jerk",cat:"Halterofilia"},
+  {id:"overhead-squat",nombre:"Overhead squat",cat:"Halterofilia"},
+  {id:"power-clean",nombre:"Power clean",cat:"Halterofilia"},
+  {id:"power-snatch",nombre:"Power Snatch",cat:"Halterofilia"},
+  {id:"push-jerk",nombre:"Push jerk",cat:"Halterofilia"},
+  {id:"push-press",nombre:"Push press",cat:"Halterofilia"},
+  {id:"dumb-snatch",nombre:"Snatch con manc-Kb",cat:"Halterofilia"},
+  {id:"split-jerk",nombre:"Split Jerk",cat:"Halterofilia"},
+  {id:"squat-clean",nombre:"Squat clean",cat:"Halterofilia"},
+  {id:"squat-snatch",nombre:"Squat Snatch",cat:"Halterofilia"},
+  {id:"thruster-manc",nombre:"Thruster con mancuernas",cat:"Halterofilia"},
+  {id:"thrusters",nombre:"Thrusters",cat:"Halterofilia"},
+  {id:"turkish-getup",nombre:"Turkish get-up",cat:"Halterofilia"},
+  {id:"wall-ball",nombre:"Wall ball",cat:"Halterofilia"},
+  {id:"abd-polea",nombre:"Abdominales en polea",cat:"Core"},
+  {id:"elev-piernas",nombre:"Elevación de piernas colgado",cat:"Core"},
+  {id:"hiperext",nombre:"Hiperextensiones",cat:"Core"},
+  {id:"hollow-hold",nombre:"Hollow hold",cat:"Core"},
+  {id:"hollow-rock",nombre:"Hollow rock",cat:"Core"},
+  {id:"knees-to-elbows",nombre:"Knees to elbows",cat:"Core"},
+  {id:"l-sit",nombre:"L-sit",cat:"Core"},
+  {id:"pallof",nombre:"Pallof press",cat:"Core"},
+  {id:"plancha-lateral",nombre:"Plancha lateral",cat:"Core"},
+  {id:"planks",nombre:"Planchas",cat:"Core"},
+  {id:"rueda-abd",nombre:"Rueda abdominal",cat:"Core"},
+  {id:"russian-twist",nombre:"Russian twist",cat:"Core"},
+  {id:"sit-ups",nombre:"Sit-ups",cat:"Core"},
+  {id:"superman",nombre:"Superman",cat:"Core"},
+  {id:"toes-to-bar",nombre:"Toes to bar",cat:"Core"},
+  {id:"v-ups",nombre:"V-ups",cat:"Core"},
+  {id:"battle-ropes",nombre:"Battle ropes",cat:"Otros-básicos"},
+  {id:"burpees",nombre:"Burpees",cat:"Otros-básicos"},
+  {id:"burpees-pullup",nombre:"Burpees con dominada",cat:"Otros-básicos"},
+  {id:"burpees-otbar",nombre:"Burpees pasando barra",cat:"Otros-básicos"},
+  {id:"burpees-otbox",nombre:"Burpees pasando cajón",cat:"Otros-básicos"},
+  {id:"double-unders",nombre:"Double unders",cat:"Otros-básicos"},
+  {id:"jumping-jacks",nombre:"Jumping jacks",cat:"Otros-básicos"},
+  {id:"ket-snatch",nombre:"Kettelbell snatch",cat:"Otros-básicos"},
+  {id:"ket-squat",nombre:"Kettelbell squats",cat:"Otros-básicos"},
+  {id:"ket-swings",nombre:"Kettelbell swings",cat:"Otros-básicos"},
+  {id:"lateral-burpees",nombre:"Lateral burpees",cat:"Otros-básicos"},
+  {id:"mountain-climbers",nombre:"Mountain climbers",cat:"Otros-básicos"},
+  {id:"dumbells-otb",nombre:"Pase de cajón con manc",cat:"Otros-básicos"},
+  {id:"box-jumps",nombre:"Saltos al cajón",cat:"Otros-básicos"},
+  {id:"box-jumps-over",nombre:"Saltos pasando cajón",cat:"Otros-básicos"},
+  {id:"bar-muscle-ups",nombre:"Bar muscle-ups",cat:"Gimnásticos"},
+  {id:"bear-walks",nombre:"Caminar de oso",cat:"Gimnásticos"},
+  {id:"dead-hang",nombre:"Dead hang (colgado en barra)",cat:"Gimnásticos"},
+  {id:"handstand-hold",nombre:"Handstand hold",cat:"Gimnásticos"},
+  {id:"hspu",nombre:"Handstand push ups",cat:"Gimnásticos"},
+  {id:"handstand-walk",nombre:"Handstand walk",cat:"Gimnásticos"},
+  {id:"muscle-ups",nombre:"Muscle ups",cat:"Gimnásticos"},
+  {id:"ring-muscle-ups",nombre:"Muscle ups en anillas",cat:"Gimnásticos"},
+  {id:"pino-pared",nombre:"Pino en pared",cat:"Gimnásticos"},
+  {id:"comba",nombre:"Saltos a la comba",cat:"Gimnásticos"},
+  {id:"rope-climb",nombre:"Subidas a la cuerda",cat:"Gimnásticos"},
+  {id:"wall-walk",nombre:"Subidas a pared",cat:"Gimnásticos"},
+  {id:"abductores",nombre:"Abductores",cat:"Accesorio"},
+  {id:"aductores",nombre:"Aductores",cat:"Accesorio"},
+  {id:"curl-z",nombre:"Curl con barra Z",cat:"Accesorio"},
+  {id:"curl-biceps",nombre:"Curl de bíceps",cat:"Accesorio"},
+  {id:"curl-femoral",nombre:"Curl femoral",cat:"Accesorio"},
+  {id:"curl-martillo",nombre:"Curl martillo",cat:"Accesorio"},
+  {id:"elevf-h-manc",nombre:"Elevaciones frontales manc",cat:"Accesorio"},
+  {id:"elev-h-manc",nombre:"Elevaciones laterales manc",cat:"Accesorio"},
+  {id:"gemelos",nombre:"Elevación de gemelos",cat:"Accesorio"},
+  {id:"encogimientos",nombre:"Encogimientos",cat:"Accesorio"},
+  {id:"escap-polea",nombre:"Escápulas en polea",cat:"Accesorio"},
+  {id:"ext-cuadriceps",nombre:"Extensión de cuádriceps",cat:"Accesorio"},
+  {id:"ext-triceps-polea",nombre:"Extensión de tríceps en polea",cat:"Accesorio"},
+  {id:"face-pull",nombre:"Face pull",cat:"Accesorio"},
+  {id:"fondos-banco",nombre:"Fondos de tríceps en banco",cat:"Accesorio"},
+  {id:"glute-bridge",nombre:"Glute bridge",cat:"Accesorio"},
+  {id:"hip-thrusts",nombre:"Hip thrusts pelvis",cat:"Accesorio"},
+  {id:"patada-gluteo",nombre:"Patada de glúteo en polea",cat:"Accesorio"},
+  {id:"press-frances",nombre:"Press francés",cat:"Accesorio"},
+  {id:"pull-over",nombre:"Pull-over",cat:"Accesorio"},
+  {id:"pajaros",nombre:"Pájaros",cat:"Accesorio"},
+  {id:"triceps",nombre:"Tríceps",cat:"Accesorio"},
+  {id:"trineo",nombre:"Empujar trineo",cat:"Cargas"},
+  {id:"farmer-carry",nombre:"Farmer carry",cat:"Cargas"},
+  {id:"sandbag-carry",nombre:"Sandbag carry",cat:"Cargas"},
+  {id:"sled-pull",nombre:"Sled pull",cat:"Cargas"},
+  {id:"waiter-walk",nombre:"Waiter walk",cat:"Cargas"},
+  {id:"yoke-carry",nombre:"Yoke carry",cat:"Cargas"},
+  {id:"zercher-carry",nombre:"Zercher carry",cat:"Cargas"},
+  {id:"assault-bike",nombre:"Assault bike",cat:"Cardio"},
+  {id:"bike",nombre:"Bicicleta",cat:"Cardio"},
+  {id:"bici-exterior",nombre:"Bicicleta exterior",cat:"Cardio"},
+  {id:"caminata",nombre:"Caminata",cat:"Cardio"},
+  {id:"cinta",nombre:"Cinta",cat:"Cardio"},
+  {id:"eliptica",nombre:"Elíptica",cat:"Cardio"},
+  {id:"escaladora",nombre:"Escaladora",cat:"Cardio"},
+  {id:"swim",nombre:"Natación",cat:"Cardio"},
+  {id:"row",nombre:"Remo",cat:"Cardio"},
+  {id:"running",nombre:"Running",cat:"Cardio"},
+  {id:"senderismo",nombre:"Senderismo",cat:"Cardio"},
+  {id:"skierg",nombre:"Ski",cat:"Cardio"},
+  {id:"artes-marciales",nombre:"Artes marciales",cat:"Deportes y clases"},
+  {id:"boxeo",nombre:"Boxeo o saco",cat:"Deportes y clases"},
+  {id:"escalada",nombre:"Escalada",cat:"Deportes y clases"},
+  {id:"futbol",nombre:"Fútbol",cat:"Deportes y clases"},
+  {id:"natacion-libre",nombre:"Natación libre",cat:"Deportes y clases"},
+  {id:"pilates",nombre:"Pilates",cat:"Deportes y clases"},
+  {id:"padel-tenis",nombre:"Pádel o tenis",cat:"Deportes y clases"},
+  {id:"spinning",nombre:"Spinning",cat:"Deportes y clases"},
+  {id:"yoga",nombre:"Yoga",cat:"Deportes y clases"},
+  {id:"est-cuadriceps",nombre:"Cuádriceps",cat:"Estiramientos"},
+  {id:"est-espalda",nombre:"Espalda (postura del niño)",cat:"Estiramientos"},
+  {id:"stretching",nombre:"Estiramientos/Movilidad generales",cat:"Estiramientos"},
+  {id:"est-flexores",nombre:"Flexores de cadera",cat:"Estiramientos"},
+  {id:"est-gemelos",nombre:"Gemelos",cat:"Estiramientos"},
+  {id:"est-hombros",nombre:"Hombros",cat:"Estiramientos"},
+  {id:"est-isquios",nombre:"Isquiotibiales",cat:"Estiramientos"},
+  {id:"est-pectoral",nombre:"Pectoral",cat:"Estiramientos"},
+  {id:"yoga-flow",nombre:"Yoga flow",cat:"Estiramientos"}
 ];
+EXERCISES.sort((a, b) => CAT_ORDER.indexOf(a.cat) - CAT_ORDER.indexOf(b.cat) || a.nombre.localeCompare(b.nombre, 'es', {sensitivity:'base'}));
 
 const CARDIO_FIELDS = {
   running: [
@@ -885,24 +1021,34 @@ const CARDIO_FIELDS = {
     {key:'tiempo', label:'Tiempo min'}
   ]
 };
+// los cardio nuevos reutilizan la configuración de uno existente
+CARDIO_FIELDS['cinta'] = CARDIO_FIELDS['caminata'] = CARDIO_FIELDS['senderismo'] = CARDIO_FIELDS.running;
+CARDIO_FIELDS['bici-exterior'] = CARDIO_FIELDS['eliptica'] = CARDIO_FIELDS.bike;
+CARDIO_FIELDS['assault-bike'] = CARDIO_FIELDS['escaladora'] = CARDIO_FIELDS.row;
+
 /* TIPOS DE EJERCICIO (no se añaden al objeto del ejercicio para no cambiar lo que se envía a Sheets)
    fuerza   → peso + series + reps
    corporal → series + reps (peso solo si pulsas "Añadir peso extra")
-   tiempo   → series + minutos/segundos
+   tiempo   → series + minutos/segundos (en "Deportes y clases" solo minutos/segundos)
+   carga    → peso + series + distancia en metros
    cardio   → campos propios de CARDIO_FIELDS
    check    → solo se marca como hecho (Calentamiento / Estiramientos)
    Para cambiar el tipo de un ejercicio, mueve su id a la lista que corresponda. */
-const BODYWEIGHT_IDS = ['burpees','burpees-otbox','burpees-otbar','burpees-pullup','box-jumps','box-jumps-over','dominadas','dom-butterfly','rings-pullup','rings-press','push-ups','rings-PU','rings-PU-arc','toes-to-bar','muscle-ups','ring-muscle-ups','hspu','rope-climb','wall-walk','hollow-rock'];
-const TIMED_IDS = ['planks','comba','pino-pared','bear-walks'];
+const BODYWEIGHT_IDS = ['burpees','burpees-otbox','burpees-otbar','burpees-pullup','box-jumps','box-jumps-over','dominadas','dom-butterfly','rings-pullup','rings-press','push-ups','rings-PU','rings-PU-arc','toes-to-bar','muscle-ups','ring-muscle-ups','hspu','rope-climb','wall-walk','hollow-rock',
+  'sent-norm','zancadas',
+  'air-squats','pistol-squats','squat-jumps','jumping-jacks','mountain-climbers','double-unders','sit-ups','v-ups','dips-paralelas','chin-ups','chest-to-bar','bar-muscle-ups','knees-to-elbows','ring-rows','flex-diamante','flex-palmada','pike-push-ups','lateral-burpees','superman',
+  'rueda-abd','russian-twist','elev-piernas','fondos-banco','hiperext','glute-bridge'];
+const TIMED_IDS = ['planks','comba','pino-pared','bear-walks','dead-hang','hollow-hold','plancha-lateral','l-sit','handstand-hold','wall-sit','battle-ropes','handstand-walk'];
 const TIPOS = {};
 EXERCISES.forEach(e => {
   TIPOS[e.id] = (e.cat === 'Calentamiento' || e.cat === 'Estiramientos') ? 'check'
     : CARDIO_FIELDS[e.id] ? 'cardio'
-    : TIMED_IDS.includes(e.id) ? 'tiempo'
+    : (e.cat === 'Deportes y clases' || TIMED_IDS.includes(e.id)) ? 'tiempo'
+    : e.cat === 'Cargas' ? 'carga'
     : BODYWEIGHT_IDS.includes(e.id) ? 'corporal' : 'fuerza';
 });
 const tipoOf = id => TIPOS[id] || 'fuerza';
-const TIPO_TAG = { corporal:'sin peso', tiempo:'tiempo', cardio:'cardio' };
+const TIPO_TAG = { corporal:'sin peso', tiempo:'tiempo', cardio:'cardio', carga:'carga' };
 const exById = id => EXERCISES.find(e => e.id === id);
 const exByNombre = n => EXERCISES.find(e => e.nombre === n);
 
@@ -942,7 +1088,7 @@ const WOD_FORMATS = {
   ladder:  { label:'Escalera', desc:'Reps ascendentes o descendentes cada ronda.',                          unit:'rondas',  defaultUnitVal:5,  scoring:'Tiempo total o rondas completas' }
 };
 
-const WOD_DEFAULT_REPS = { 'Multiarticular':10, 'Otros-básicos':15, 'Gimnásticos':8, 'Accesorio':12 };
+const WOD_DEFAULT_REPS = { 'Pierna':12, 'Empuje':10, 'Tirón':8, 'Halterofilia':8, 'Core':15, 'Otros-básicos':15, 'Gimnásticos':8, 'Accesorio':12 };
 
 let wodState = null;
 
@@ -1004,7 +1150,7 @@ function getCheckedWodCats(){
 function getAvailableWodExercises(){
   const cats = getCheckedWodCats();
   const addedIds = new Set(wodState.items.map(it => it.id));
-  return EXERCISES.filter(e => e.cat !== 'Calentamiento' && e.cat !== 'Estiramientos' && cats.includes(e.cat) && !addedIds.has(e.id));
+  return EXERCISES.filter(e => tipoOf(e.id) !== 'check' && cats.includes(e.cat) && !addedIds.has(e.id));
 }
 
 function renderWodExercisePicker(){
@@ -1020,6 +1166,7 @@ function wodMakeItem(ex){
   const tipo = tipoOf(ex.id);
   const item = { id: ex.id, nombre: ex.nombre, cat: ex.cat, isCardio: tipo === 'cardio' };
   if (tipo === 'cardio') { item.distancia = 200; item.calorias = 10; item.tiempomin = 1; item.tiemposeg = 0; }
+  else if (tipo === 'carga') { item.distancia = 20; item.peso = 0; }
   else if (tipo === 'tiempo') { item.segs = 30; }
   else { item.reps = WOD_DEFAULT_REPS[ex.cat] || 10; item.peso = 0; }
   return item;
@@ -1089,6 +1236,14 @@ function renderWodAddedList(){
         </div>
       </div>`;
     }
+    if (tipo === 'carga') {
+      return `<div class="wod-added-row">${hdr}
+        <div class="wod-volume-row-2">
+          <div><label class="field-label">Distancia/ronda (m)</label><input type="number" min="0" value="${it.distancia || 0}" oninput="wodUpdateItemField('${it.id}','distancia',this.value)"></div>
+          <div><label class="field-label">Peso (kg)</label><input type="number" min="0" step="0.5" value="${it.peso || 0}" oninput="wodUpdateItemField('${it.id}','peso',this.value)"></div>
+        </div>
+      </div>`;
+    }
     if (tipo === 'tiempo') {
       return `<div class="wod-added-row">${hdr}
         <div class="wod-volume-row-1"><div><label class="field-label">Segundos por ronda</label><input type="number" min="0" value="${it.segs || 0}" oninput="wodUpdateItemField('${it.id}','segs',this.value)"></div></div>
@@ -1110,8 +1265,8 @@ function renderWodAddedList(){
 
 function wodRandomize(){
   const checked = getCheckedWodCats();
-  const cats = checked.length ? checked : ['Multiarticular', 'Otros-básicos', 'Gimnásticos', 'Cardio'];
-  const pool = EXERCISES.filter(e => e.cat !== 'Calentamiento' && e.cat !== 'Estiramientos' && cats.includes(e.cat));
+  const cats = checked.length ? checked : ['Pierna', 'Empuje', 'Tirón', 'Halterofilia', 'Otros-básicos', 'Gimnásticos', 'Cardio'];
+  const pool = EXERCISES.filter(e => tipoOf(e.id) !== 'check' && cats.includes(e.cat));
   const targetCount = { amrap:4, emom:4, fortime:5, chipper:7, tabata:2, ladder:3 }[wodState.format] || 4;
   const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, targetCount);
   wodState.items = [];
@@ -1149,13 +1304,14 @@ function renderWodPreview(){
       if (it.tiempomin) parts.push(`${it.tiempomin} min`);
       return `${it.nombre}: ${parts.join(' / ')}`;
     }
+    if (tipoOf(it.id) === 'carga') return `${it.distancia || 0} m ${it.nombre}${it.peso ? ` @ ${it.peso}kg` : ''}`;
     if (tipoOf(it.id) === 'tiempo') return `${it.segs || 0}s ${it.nombre}`;
     return `${it.reps} ${it.nombre}${(tipoOf(it.id) === 'fuerza' && it.peso) ? ` @ ${it.peso}kg` : ''}`;
   });
   slot.innerHTML = `
     <div class="wod-preview-box">
       <div class="wod-preview-title">${wodBuildTitle()}</div>
-      <div class="wod-preview-meta">${wodState.items.length} ejercicios · ${rounds} ronda${rounds === 1 ? '' : 's'} · Vol. estimado: ${Math.round(vol).toLocaleString('es-ES')} kg</div>
+      <div class="wod-preview-meta">${wodState.items.length} ejercicios · ${rounds} ronda${rounds === 1 ? '' : 's'} ${vol > 0 ? ` · Vol. estimado: ${Math.round(vol).toLocaleString('es-ES')} kg` : ''}</div>
       ${lines.map(l => `<div class="wod-preview-line">${l}</div>`).join('')}
     </div>
   `;
@@ -1244,6 +1400,8 @@ function useWodInSession(){
       });
       Object.keys(st).forEach(k => { if (!st[k]) st[k] = ''; });
       exSets[it.id] = [st];
+    } else if (tipo === 'carga') {
+      exSets[it.id] = [{ peso: parseFloat(it.peso) || 0, series: rounds, distancia: parseFloat(it.distancia) || 0 }];
     } else if (tipo === 'tiempo') {
       const segs = parseFloat(it.segs) || 0;
       exSets[it.id] = [{ series: rounds, tiempo_min: Math.floor(segs / 60) || '', tiempo_seg: (segs % 60) || '' }];
@@ -1503,7 +1661,7 @@ function toggleFav(id){ favs.has(id) ? favs.delete(id) : favs.add(id); guardarPr
 function norm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
 
 function renderPills(){
-  const cats = [...new Set(EXERCISES.map(e=>e.cat))].filter(c=>c!=='Estiramientos');
+  const cats = CAT_ORDER.filter(c => EXERCISES.some(e => e.cat === c));
   const items = [{k:'todos',l:'Todos'},{k:'fav',l:'⭐ Favoritos'},{k:'rec',l:'🕘 Recientes'}, ...cats.map(c=>({k:c,l:c}))];
   const box = document.getElementById('pills');
   if (box) box.innerHTML = items.map(i=>`<button class="pill ${filtro===i.k?'active':''}" data-k="${i.k}" onclick="setFiltro(this.dataset.k)">${i.l}</button>`).join('');
@@ -1522,9 +1680,9 @@ function renderChips(){
   const cont = document.getElementById('chips-container');
   if (!cont) return;
   const q = norm(busqueda.trim());
-  let lista = EXERCISES.filter(e=>e.cat!=='Estiramientos');
+  let lista = EXERCISES.slice();
   if (filtro === 'fav') lista = lista.filter(e=>favs.has(e.id));
-  else if (filtro === 'rec') lista = recientes.map(exById).filter(e=>e && e.cat!=='Estiramientos');
+  else if (filtro === 'rec') lista = recientes.map(exById).filter(e=>e);
   else if (filtro !== 'todos') lista = lista.filter(e=>e.cat===filtro);
   if (q) lista = lista.filter(e=>norm(e.nombre).includes(q) || norm(e.cat).includes(q));
 
@@ -1538,7 +1696,7 @@ function renderChips(){
   } else if (filtro === 'rec' && !q) {
     html = `<div class="cat-block"><div class="cat-header"><span class="cat-header-title">Recientes</span></div><div class="chips-wrap">${lista.map(chipHTML).join('')}</div></div>`;
   } else {
-    [...new Set(lista.map(e=>e.cat))].forEach(cat=>{
+    CAT_ORDER.filter(c=>lista.some(e=>e.cat===c)).forEach(cat=>{
       const exs = lista.filter(e=>e.cat===cat);
       const n = exs.filter(e=>selected.has(e.id)).length;
       html += `<div class="cat-block" data-cat="${cat}"><div class="cat-header"><span class="cat-header-title">${cat}</span><span class="cat-header-count">${n} seleccionad${n===1?'o':'os'}</span></div><div class="chips-wrap">${exs.map(chipHTML).join('')}</div></div>`;
@@ -1606,7 +1764,11 @@ function camposDe(id){
   const R = {key:'reps',  label:'Reps',    step:1};
   if (tipo === 'fuerza')   return [P,S,R];
   if (tipo === 'corporal') return exLastre[id] ? [P,S,R] : [S,R];
-  if (tipo === 'tiempo')   return [S,{key:'tiempo_min',label:'Min',step:1},{key:'tiempo_seg',label:'Seg',step:5}];
+  if (tipo === 'carga')    return [P,S,{key:'distancia',label:'Distancia m',step:10}];
+  if (tipo === 'tiempo'){
+    const T = [{key:'tiempo_min',label:'Min',step:1},{key:'tiempo_seg',label:'Seg',step:5}];
+    return exById(id).cat === 'Deportes y clases' ? T : [S, ...T];
+  }
   return CARDIO_FIELDS[id].map(f=>({
     key:f.key, label:f.label,
     step: f.key==='tiempo_seg' ? 5 : f.key==='distancia' ? (f.label.includes('km') ? 0.5 : 50) : f.key==='calorias' ? 5 : 1
@@ -1718,13 +1880,13 @@ function nextExercise(currentId){
 
 function renderEntries(){
   const sel = EXERCISES.filter(e=>selected.has(e.id));
-  const cats = [...new Set(sel.map(e=>e.cat))];
-  entryOrder = sel.filter(e=>e.cat!=='Calentamiento' && e.cat!=='Estiramientos').map(e=>e.id);
+  const cats = CAT_ORDER.filter(c=>sel.some(e=>e.cat===c));
+  entryOrder = sel.filter(e=>tipoOf(e.id)!=='check').map(e=>e.id);
   let html = '';
   cats.forEach(cat=>{
     html += `<div class="section-label" data-cat="${cat}">${cat}</div>`;
     sel.filter(e=>e.cat===cat).forEach(ex=>{
-      if(cat==='Calentamiento'){
+      if(cat==='Calentamiento' || cat==='Estiramientos'){
         const isDone = warmupDone[ex.id] !== false;
         html += `<div class="ex-entry ex-warmup" data-cat="${cat}" id="entry-wrap-${ex.id}">
           <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px">
@@ -1732,7 +1894,7 @@ function renderEntries(){
             <button class="warmup-check-btn ${isDone?'done':''}" id="wbtn-${ex.id}" onclick="toggleWarmup('${ex.id}')" aria-label="Marcar como hecho">${isDone?'Hecho':'Marcar'}</button>
           </div>
         </div>`;
-      }else if(cat!=='Estiramientos'){
+      }else{
         if(!exSets[ex.id] || !exSets[ex.id].length) exSets[ex.id] = [{}];
         const tipo = tipoOf(ex.id);
         if(tipo==='corporal' && exSets[ex.id].some(st=>parseFloat(st.peso)>0)) exLastre[ex.id] = true;
@@ -1820,6 +1982,7 @@ function rowToSet(id, r){
     m = parseInt(p[0],10)||0; sg = parseInt(p[1],10)||0;
   }
   if(tipo==='fuerza' || tipo==='corporal'){ st.peso = r.peso||''; st.series = r.series||''; st.reps = r.reps||''; }
+  else if(tipo==='carga'){ st.peso = r.peso||''; st.series = r.series||''; st.distancia = r.distancia||''; }
   else if(tipo==='tiempo'){ st.series = r.series||''; st.tiempo_min = m||''; st.tiempo_seg = sg||''; }
   else if(tipo==='cardio'){
     CARDIO_FIELDS[id].forEach(f=>{
@@ -1918,7 +2081,7 @@ function formatSumVals(exId, ej){
   const tipo = exDef ? tipoOf(exId) : 'fuerza';
   const cfg = CARDIO_FIELDS[exId];
   if(cfg){
-    if(exId==='running' || exId==='swim'){
+    if(cfg.some(f=>f.key==='tiempo_min')){
       let min = ej.tiempo_min;
       let seg = ej.tiempo_seg;
       if((min===undefined || min===null) && ej.tiempo){
@@ -1928,13 +2091,22 @@ function formatSumVals(exId, ej){
       }
       min = min || 0;
       seg = seg || 0;
-      return `${min}:${String(seg).padStart(2,'0')} min ${ej.distancia||0}${exId==='running'?' km':' m'}`;
+      return `${min}:${String(seg).padStart(2,'0')} min ${ej.distancia||0}${(cfg.find(f=>f.key==='distancia')?.label||'').includes('km')?' km':' m'}`;
     }
     return cfg.map(f=>{
-      const val = ej[f.key] || 0;
-      const unidad = f.label.match(/\((.*?)\)/)?.[1] || '';
-      return `${val}${unidad}`;
-    }).join(' · ');
+      const val = parseFloat(ej[f.key]);
+      if(!val) return '';
+      if(f.key==='calorias') return `${val} cal`;
+      if(f.key==='distancia') return `${val} ${f.label.includes('km') ? 'km' : 'm'}`;
+      return `${val} min`;
+    }).filter(Boolean).join(' · ');
+  }
+  if(tipo === 'carga'){
+    const p = [];
+    if(parseFloat(ej.peso) > 0) p.push(`${ej.peso}kg`);
+    if(parseFloat(ej.distancia) > 0) p.push(`${ej.distancia} m`);
+    const sr = parseInt(ej.series)||0;
+    return (sr ? `${sr}× ` : '') + p.join(' · ');
   }
   if(tipo === 'tiempo'){
     const t = tiempoDe(ej);
@@ -1980,6 +2152,13 @@ function getData(id){
         tiempo: tiempoOut,
         obs: i===0 ? obs : '',
         realizado: 'Sí'
+      };
+    }
+    if(tipo === 'carga'){
+      return {
+        peso: st.peso ?? '', series: st.series ?? '', reps:'',
+        tiempo:'', distancia: st.distancia ?? '', calorias:'',
+        obs: i===0 ? obs : '', realizado:'Sí'
       };
     }
     if(tipo === 'tiempo'){
@@ -2106,7 +2285,7 @@ function submitSession(){
 
   queueAdd(session);
 
-  const idsUsados = sel.filter(e=>e.cat!=='Calentamiento' && e.cat!=='Estiramientos').map(e=>e.id);
+  const idsUsados = sel.filter(e=>tipoOf(e.id)!=='check').map(e=>e.id);
   recientes = [...idsUsados, ...recientes.filter(id=>!idsUsados.includes(id))].slice(0,15);
   guardarPrefs();
   restStop();
